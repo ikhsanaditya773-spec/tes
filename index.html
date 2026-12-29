@@ -1,423 +1,167 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Roblox Audio Bypass & Converter — Vortexion</title>
-    <script src="https://unpkg.com/wavesurfer.js@7/dist/wavesurfer.min.js"></script>
-    <script src="https://unpkg.com/wavesurfer.js@7/dist/plugins/regions.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
-    <style>
-        :root {
-            --bg-dark: #070913;
-            --card-bg: #11162b;
-            --card-border: #2a3763;
-            --accent-cyan: #00f0ff;
-            --accent-green: #00ff88;
-            --accent-red: #ff3b3b;
-            --accent-gold: #ffd700;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-        }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        body {
-            background-color: var(--bg-dark);
-            background-image: radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.14), transparent 50%);
-            color: var(--text-main);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
-        }
-        .container {
-            width: 100%;
-            max-width: 650px;
-            background-color: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 16px;
-            padding: 24px;
-            box-shadow: 0 0 35px rgba(0, 240, 255, 0.14);
-        }
-        .topbar {
-            display: flex;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 14px;
-            font-size: 12px;
-        }
-        .topbar a {
-            color: var(--accent-cyan);
-            text-decoration: none;
-            font-weight: 600;
-        }
-        h1 {
-            font-size: 22px;
-            text-align: center;
-            margin-bottom: 15px;
-            color: var(--accent-cyan);
-            text-shadow: 0 0 14px rgba(0, 240, 255, 0.45);
-        }
-        .vip-section {
-            background: rgba(255, 215, 0, 0.06);
-            border: 1px dashed var(--accent-gold);
-            border-radius: 12px;
-            padding: 12px 15px;
-            margin-bottom: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-        }
-        .vip-info { font-size: 12px; }
-        .vip-info span { display: block; font-weight: bold; color: var(--accent-gold); }
-        .vip-input-group { display: flex; gap: 6px; }
-        .vip-input {
-            padding: 6px 10px; border-radius: 6px; border: 1px solid var(--card-border);
-            background: #070913; color: #fff; font-size: 12px; width: 110px; outline: none; text-transform: uppercase;
-        }
-        .btn-vip {
-            padding: 6px 12px; border: none; border-radius: 6px;
-            background: var(--accent-gold); color: #000; font-weight: bold; font-size: 12px; cursor: pointer;
-        }
-        .tabs {
-            display: flex; gap: 10px; margin-bottom: 20px;
-            background: rgba(0, 0, 0, 0.25); padding: 5px; border-radius: 10px;
-        }
-        .tab-btn {
-            flex: 1; padding: 10px; background: transparent; border: none;
-            color: var(--text-muted); font-weight: 600; border-radius: 8px; cursor: pointer;
-        }
-        .tab-btn.active { background: var(--card-border); color: var(--accent-cyan); }
-        .tab-content { display: none; }
-        .tab-content.active { display: block; }
-        .input-group { margin-bottom: 20px; }
-        .upload-box {
-            border: 2px dashed var(--card-border); border-radius: 12px; padding: 30px 20px;
-            text-align: center; cursor: pointer; background: rgba(0, 0, 0, 0.15);
-        }
-        .upload-box:hover { border-color: var(--accent-cyan); }
-        .yt-box { display: flex; gap: 10px; }
-        .yt-input {
-            flex: 1; padding: 12px; border-radius: 8px; border: 1px solid var(--card-border);
-            background: #070913; color: #fff; outline: none;
-        }
-        .btn-action {
-            padding: 10px 16px; border: none; border-radius: 8px;
-            background: var(--accent-cyan); color: #000; font-weight: bold; cursor: pointer;
-        }
-        .section-title { font-size: 14px; font-weight: 600; color: var(--text-muted); margin-bottom: 10px; }
-        .preset-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
-        .preset-card {
-            background: rgba(0, 0, 0, 0.25); border: 1px solid var(--card-border);
-            border-radius: 10px; padding: 12px; text-align: center; cursor: pointer;
-        }
-        .preset-card.active {
-            border-color: var(--accent-cyan); background: rgba(0, 240, 255, 0.14);
-            box-shadow: 0 0 14px rgba(0, 240, 255, 0.25);
-        }
-        .preset-title { font-weight: bold; font-size: 14px; }
-        .preset-speed { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
-        #waveform-box, .file-list-box {
-            display: none; background: rgba(0, 0, 0, 0.25); border-radius: 12px;
-            padding: 15px; margin-bottom: 20px; border: 1px solid var(--card-border);
-        }
-        #waveform { width: 100%; margin-bottom: 10px; }
-        .player-controls { display: flex; gap: 10px; justify-content: center; }
-        .btn-small {
-            padding: 6px 14px; border-radius: 6px; border: 1px solid var(--card-border);
-            background: #11162b; color: #fff; cursor: pointer; font-size: 12px; font-weight: 600;
-        }
-        .file-item {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 10px; background: rgba(255, 255, 255, 0.04); border-radius: 8px; margin-bottom: 8px; font-size: 13px;
-        }
-        .file-item:last-child { margin-bottom: 0; }
-        .btn-convert {
-            width: 100%; padding: 14px; border: none; border-radius: 10px;
-            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-green));
-            color: #000; font-size: 16px; font-weight: bold; cursor: pointer;
-            box-shadow: 0 0 22px rgba(0, 240, 255, 0.35);
-        }
-        .btn-convert:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
-        #status { text-align: center; margin-top: 15px; font-weight: bold; font-size: 13px; min-height: 20px; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VORTEXION — Web, Discord Bot & Roblox Map Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #05060c;
+      --panel: #0c0f1d;
+      --cyan: #00f0ff;
+      --violet: #9d4edd;
+      --amber: #ffb703;
+    }
+    body {
+      background: var(--bg);
+      color: #f8fafc;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(0, 240, 255, 0.14), transparent 36%),
+        radial-gradient(circle at 85% 20%, rgba(157, 78, 221, 0.18), transparent 40%),
+        radial-gradient(circle at 50% 95%, rgba(255, 183, 3, 0.08), transparent 45%);
+    }
+    .neon-card {
+      background: rgba(12, 15, 29, 0.88);
+      border: 1px solid rgba(0, 240, 255, 0.22);
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.08), inset 0 0 18px rgba(157, 78, 221, 0.06);
+      transition: 0.2s ease;
+    }
+    .neon-card:hover {
+      border-color: rgba(0, 240, 255, 0.65);
+      box-shadow: 0 0 30px rgba(0, 240, 255, 0.22), 0 0 40px rgba(157, 78, 221, 0.18);
+      transform: translateY(-2px);
+    }
+    .neon-text {
+      text-shadow: 0 0 16px rgba(0, 240, 255, 0.55), 0 0 32px rgba(157, 78, 221, 0.35);
+    }
+    .neon-btn {
+      background: linear-gradient(135deg, #00f0ff, #9d4edd);
+      color: #05060c;
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.35);
+    }
+    .neon-btn:hover {
+      box-shadow: 0 0 30px rgba(0, 240, 255, 0.65);
+    }
+  </style>
 </head>
-<body>
-    <div class="container">
-        <div class="topbar">
-            <a href="https://vortexion.biz.id">← Kembali ke Vortexion</a>
-            <a href="https://discord.gg/vR94pUcbvH" target="_blank" rel="noopener noreferrer">Discord ↗</a>
-        </div>
-        <h1>Roblox Audio Bypass & Speed Changer</h1>
+<body class="min-h-screen flex flex-col lg:flex-row">
+  <!-- SIDEBAR KIRI: CONTACT ME -->
+  <aside class="w-full lg:w-72 lg:min-h-screen lg:sticky lg:top-0 p-5 border-b lg:border-b-0 lg:border-r border-cyan-400/20 bg-[#080a14]/95 backdrop-blur-md flex flex-col justify-between gap-6">
+    <div class="space-y-6">
+      <div>
+        <div class="text-xl font-black tracking-wider text-cyan-300 neon-text">VORTEXION</div>
+        <div class="text-xs text-purple-300/80">vortexion.biz.id</div>
+      </div>
 
-        <div class="vip-section">
-            <div class="vip-info">
-                <span>Status Akun: <strong id="user-status-text" style="color: #fff;">Gratis</strong></span>
-                <span id="limit-info-text" style="color: var(--text-muted); font-weight: normal; margin-top:2px;">Kuota Hari Ini: 1/1 Lagu</span>
-            </div>
-            <div class="vip-input-group" id="vip-form">
-                <input type="text" id="vip-code-input" class="vip-input" placeholder="Kode VIP">
-                <button class="btn-vip" onclick="activateVip()">Klaim</button>
-            </div>
+      <div class="neon-card rounded-2xl p-4 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-widest text-cyan-300">Contact Me</div>
+        <div class="text-xs text-slate-300 space-y-1">
+          <div>Discord ID: <span id="dcId" class="font-mono text-amber-300 select-all">811856334474444810</span></div>
+          <div class="text-slate-400">Server: Vortexion Official</div>
         </div>
-
-        <div class="tabs">
-            <button class="tab-btn active" onclick="switchTab('upload')">Upload File (Batch)</button>
-            <button class="tab-btn" onclick="switchTab('youtube')">Link YouTube</button>
+        <div class="flex flex-col gap-2 pt-1">
+          <a href="https://discord.gg/vR94pUcbvH" target="_blank" rel="noopener noreferrer"
+             class="w-full text-center py-2.5 px-3 rounded-xl neon-btn font-extrabold text-xs">
+            Join Discord Vortexion
+          </a>
+          <button onclick="copyDcId()" class="w-full py-2 px-3 rounded-xl border border-cyan-400/35 text-cyan-200 hover:bg-cyan-400/10 text-xs font-semibold">
+            Copy Discord ID
+          </button>
         </div>
+      </div>
 
-        <div id="tab-upload" class="tab-content active">
-            <div class="input-group">
-                <div class="upload-box" onclick="document.getElementById('file-input').click()">
-                    <p style="font-weight: 600;">Klik untuk memilih file musik MP3</p>
-                    <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Bisa pilih banyak file atau tambahkan bertahap</p>
-                </div>
-                <input type="file" id="file-input" accept="audio/*" multiple style="display: none;" onchange="handleFileSelection(event)">
-            </div>
-        </div>
-
-        <div id="tab-youtube" class="tab-content">
-            <div class="input-group">
-                <div class="yt-box">
-                    <input type="text" id="yt-url" class="yt-input" placeholder="Tempel link YouTube di sini...">
-                    <button class="btn-action" onclick="fetchYouTubeAudio()">Muat Audio</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="section-title">Pilih Preset Speed Bypass:</div>
-        <div class="preset-grid">
-            <div id="preset-card-v1" class="preset-card active" onclick="selectPreset('v1')"><div class="preset-title">v1</div><div class="preset-speed">2.3255x</div></div>
-            <div id="preset-card-v2" class="preset-card" onclick="selectPreset('v2')"><div class="preset-title">v2</div><div class="preset-speed">2.0833x</div></div>
-            <div id="preset-card-v3" class="preset-card" onclick="selectPreset('v3')"><div class="preset-title">v3</div><div class="preset-speed">2.7027x</div></div>
-            <div id="preset-card-v4" class="preset-card" onclick="selectPreset('v4')"><div class="preset-title">v4</div><div class="preset-speed">1.4285x</div></div>
-        </div>
-
-        <div id="file-list-box" class="file-list-box">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                <div class="section-title" style="margin-bottom:0;">Antrean File (<span id="file-count">0</span>):</div>
-                <button onclick="clearAllFiles()" style="background: rgba(255,59,59,0.2); border: 1px solid var(--accent-red); color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: bold; cursor: pointer;">Clear Antrean</button>
-            </div>
-            <div id="file-items-container"></div>
-        </div>
-
-        <div id="waveform-box">
-            <div class="section-title">Pratinjau & Potong Audio (Single File):</div>
-            <div id="waveform"></div>
-            <div class="player-controls">
-                <button class="btn-small" onclick="togglePlay()">Play / Pause</button>
-                <button class="btn-small" onclick="stopAudio()">Stop</button>
-            </div>
-        </div>
-
-        <button id="convert-btn" class="btn-convert" onclick="startProcessing()">MULAI KONVERSI MP3</button>
-        <div id="status"></div>
+      <nav class="space-y-1.5 text-sm">
+        <a href="#layanan" class="block px-3 py-2 rounded-xl bg-cyan-400/10 text-cyan-200 border border-cyan-400/25">Layanan Jasa</a>
+        <a href="https://bypass.vortexion.biz.id" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-slate-200 hover:bg-white/5 border border-transparent hover:border-purple-400/30">
+          Audio Bypass (Subdomain) ↗
+        </a>
+        <a href="https://obf.vortexion.biz.id" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-slate-200 hover:bg-white/5 border border-transparent hover:border-amber-400/30">
+          Lua Obfuscator (Subdomain) ↗
+        </a>
+      </nav>
     </div>
 
-    <script>
-        const SECRET_VIP_CODE = "ROBLOXVIP";
-        const bypassSpeeds = { v1: 2.3255, v2: 2.0833, v3: 2.7027, v4: 1.4285 };
-        let selectedSpeed = bypassSpeeds.v1;
-        let uploadedFiles = [];
-        let convertedBlobs = {};
-        let wavesurfer = null, wsRegions = null, activeRegion = null;
+    <div class="text-[11px] text-slate-500">
+      Order & revisi via tiket Discord.
+    </div>
+  </aside>
 
-        function checkVipAndLimit() {
-            const isVip = localStorage.getItem('is_vip') === 'true';
-            const today = new Date().toISOString().split('T')[0];
-            if (localStorage.getItem('last_convert_date') !== today) {
-                localStorage.setItem('last_convert_date', today);
-                localStorage.setItem('daily_usage_count', '0');
-            }
-            const usageCount = parseInt(localStorage.getItem('daily_usage_count') || '0', 10);
-            const userStatusText = document.getElementById('user-status-text');
-            const limitInfoText = document.getElementById('limit-info-text');
-            const vipForm = document.getElementById('vip-form');
+  <!-- KONTEN UTAMA -->
+  <main class="flex-1 p-5 sm:p-8 lg:p-10 max-w-6xl mx-auto space-y-10">
+    <header class="neon-card rounded-3xl p-6 sm:p-9 space-y-4">
+      <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-purple-500/20 text-purple-200 border border-purple-400/40">
+        CUSTOM DEV STUDIO
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight neon-text">
+        Website, Bot Discord & Map Roblox.
+      </h1>
+      <p class="text-sm sm:text-base text-slate-300 max-w-2xl">
+        Pengerjaan rapi sesuai request. Tools Audio Bypass dan Obfuscator dipisah ke subdomain biar tetap ringan dan cepat.
+      </p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a href="https://bypass.vortexion.biz.id" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl neon-btn font-extrabold text-sm">
+          Buka Audio Bypass
+        </a>
+        <a href="https://obf.vortexion.biz.id" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl border border-amber-400/50 bg-amber-400/10 text-amber-200 font-bold text-sm hover:bg-amber-400/20">
+          Buka Obfuscator
+        </a>
+      </div>
+    </header>
 
-            if (isVip) {
-                userStatusText.innerText = "VIP Member Unlimited";
-                userStatusText.style.color = "var(--accent-gold)";
-                limitInfoText.innerText = "Bebas konversi lagu sepuasnya!";
-                vipForm.style.display = "none";
-                return { canProcess: true, isVip: true };
-            }
-            userStatusText.innerText = "Gratis";
-            const sisa = Math.max(0, 1 - usageCount);
-            limitInfoText.innerText = `Kuota Hari Ini: ${sisa}/1 Lagu`;
-            return { canProcess: usageCount < 1, isVip: false };
-        }
+    <section id="layanan" class="space-y-4">
+      <h2 class="text-xl font-bold text-cyan-300">Daftar Layanan</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="neon-card rounded-2xl p-5 space-y-2">
+          <div class="text-xs font-bold text-cyan-300">WEB DEV</div>
+          <h3 class="text-lg font-bold">Bikin Website</h3>
+          <p class="text-xs text-slate-400">Landing page, toko digital, portofolio, dan integrasi form/order.</p>
+          <button onclick="orderService('Bikin Website')" class="mt-3 w-full py-2 rounded-xl border border-cyan-400/40 text-cyan-200 hover:bg-cyan-400/15 text-xs font-bold">Order via Discord</button>
+        </div>
 
-        function activateVip() {
-            const code = document.getElementById('vip-code-input').value.trim().toUpperCase();
-            if (code === SECRET_VIP_CODE) {
-                localStorage.setItem('is_vip', 'true');
-                alert("VIP aktif!");
-                checkVipAndLimit();
-            } else {
-                alert("Kode VIP salah.");
-            }
-        }
+        <div class="neon-card rounded-2xl p-5 space-y-2">
+          <div class="text-xs font-bold text-purple-300">BOT DEV</div>
+          <h3 class="text-lg font-bold">Bikin Bot Discord</h3>
+          <p class="text-xs text-slate-400">Ticket system, moderasi, webhook, notifikasi, dan command custom.</p>
+          <button onclick="orderService('Bikin Bot Discord')" class="mt-3 w-full py-2 rounded-xl border border-cyan-400/40 text-cyan-200 hover:bg-cyan-400/15 text-xs font-bold">Order via Discord</button>
+        </div>
 
-        function switchTab(tab) {
-            document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', (tab === 'upload' && i === 0) || (tab === 'youtube' && i === 1)));
-            document.getElementById('tab-upload').classList.toggle('active', tab === 'upload');
-            document.getElementById('tab-youtube').classList.toggle('active', tab === 'youtube');
-        }
+        <div class="neon-card rounded-2xl p-5 space-y-2">
+          <div class="text-xs font-bold text-amber-300">ROBLOX MAP</div>
+          <h3 class="text-lg font-bold">Bikin Map Club</h3>
+          <p class="text-xs text-slate-400">Lighting, stage, DJ booth, area VIP, dan ambience siap rilis.</p>
+          <button onclick="orderService('Bikin Map Club')" class="mt-3 w-full py-2 rounded-xl border border-cyan-400/40 text-cyan-200 hover:bg-cyan-400/15 text-xs font-bold">Order via Discord</button>
+        </div>
 
-        function selectPreset(v) {
-            selectedSpeed = bypassSpeeds[v];
-            document.querySelectorAll('.preset-card').forEach(c => c.classList.remove('active'));
-            document.getElementById(`preset-card-${v}`).classList.add('active');
-            if (wavesurfer) wavesurfer.setPlaybackRate(selectedSpeed);
-        }
+        <div class="neon-card rounded-2xl p-5 space-y-2">
+          <div class="text-xs font-bold text-amber-300">ROBLOX MAP</div>
+          <h3 class="text-lg font-bold">Bikin Map Hangout</h3>
+          <p class="text-xs text-slate-400">Spot nongkrong, layout nyaman, detail prop, dan optimasi FPS.</p>
+          <button onclick="orderService('Bikin Map Hangout')" class="mt-3 w-full py-2 rounded-xl border border-cyan-400/40 text-cyan-200 hover:bg-cyan-400/15 text-xs font-bold">Order via Discord</button>
+        </div>
 
-        function handleFileSelection(e) {
-            const files = Array.from(e.target.files || []);
-            if (!files.length) return;
-            uploadedFiles = [...uploadedFiles, ...files];
-            convertedBlobs = {};
-            renderFileList();
-            e.target.value = '';
-        }
+        <div class="neon-card rounded-2xl p-5 space-y-2">
+          <div class="text-xs font-bold text-amber-300">ROBLOX MAP</div>
+          <h3 class="text-lg font-bold">Bikin Map Mount</h3>
+          <p class="text-xs text-slate-400">Checkpoint bertingkat, jalur trekking, summit, dan spawn system.</p>
+          <button onclick="orderService('Bikin Map Mount')" class="mt-3 w-full py-2 rounded-xl border border-cyan-400/40 text-cyan-200 hover:bg-cyan-400/15 text-xs font-bold">Order via Discord</button>
+        </div>
+      </div>
+    </section>
+  </main>
 
-        function renderFileList() {
-            document.getElementById('file-count').innerText = uploadedFiles.length;
-            const c = document.getElementById('file-items-container');
-            c.innerHTML = "";
-            if (!uploadedFiles.length) {
-                document.getElementById('file-list-box').style.display = 'none';
-                document.getElementById('waveform-box').style.display = 'none';
-                return;
-            }
-            document.getElementById('file-list-box').style.display = 'block';
-            uploadedFiles.forEach((f, idx) => {
-                const row = document.createElement('div');
-                row.className = 'file-item';
-                row.innerHTML = `<span>${f.name}</span><div style="display:flex;gap:8px;align-items:center;"><span id="status-file-${idx}" style="color:var(--text-muted);font-size:12px;">Menunggu...</span><span id="download-btn-container-${idx}"></span><button onclick="removeSingleFile(${idx})" style="background:none;border:none;color:var(--accent-red);cursor:pointer;">✕</button></div>`;
-                c.appendChild(row);
-            });
-            if (uploadedFiles.length === 1) {
-                document.getElementById('waveform-box').style.display = 'block';
-                uploadedFiles[0].arrayBuffer().then(initWaveform);
-            } else {
-                document.getElementById('waveform-box').style.display = 'none';
-            }
-        }
-
-        function removeSingleFile(i) { uploadedFiles.splice(i, 1); convertedBlobs = {}; renderFileList(); }
-        function clearAllFiles() { uploadedFiles = []; convertedBlobs = {}; if (wavesurfer) { wavesurfer.destroy(); wavesurfer = null; } renderFileList(); }
-
-        async function fetchYouTubeAudio() {
-            const url = document.getElementById('yt-url').value.trim();
-            const status = document.getElementById('status');
-            if (!url) return (status.innerText = "Masukkan link YouTube.");
-            status.innerText = "Memproses link...";
-            try {
-                const r = await fetch('https://api.cobalt.tools/api/json', {
-                    method: 'POST',
-                    headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ url, isAudioOnly: true })
-                });
-                const d = await r.json();
-                if (!d.url) throw new Error("Gagal ekstrak audio.");
-                const buf = await (await fetch(d.url)).arrayBuffer();
-                uploadedFiles = [new File([buf], "yt_audio.mp3", { type: "audio/mp3" })];
-                convertedBlobs = {};
-                renderFileList();
-                status.innerText = "Audio YouTube siap.";
-            } catch (e) {
-                status.innerText = "Error: " + e.message;
-            }
-        }
-
-        async function initWaveform(arrayBuffer) {
-            if (wavesurfer) wavesurfer.destroy();
-            wavesurfer = WaveSurfer.create({ container: '#waveform', waveColor: '#005577', progressColor: '#00f0ff', height: 80 });
-            wsRegions = wavesurfer.registerPlugin(WaveSurfer.Regions.create());
-            wavesurfer.loadBlob(new Blob([arrayBuffer], { type: 'audio/mp3' }));
-            wavesurfer.on('ready', () => {
-                wsRegions.clearRegions();
-                activeRegion = wsRegions.addRegion({ start: 0, end: wavesurfer.getDuration(), color: 'rgba(0,255,136,0.25)' });
-            });
-        }
-        function togglePlay() { wavesurfer?.playPause(); }
-        function stopAudio() { wavesurfer?.stop(); }
-
-        function downloadSingleMp3(idx, fileName) {
-            if (!convertedBlobs[idx]) return;
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(convertedBlobs[idx]);
-            a.download = fileName;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-        }
-
-        async function startProcessing() {
-            if (!uploadedFiles.length) return alert("Pilih file MP3 dulu.");
-            const limitCheck = checkVipAndLimit();
-            if (!limitCheck.canProcess) return alert("Kuota harian habis. Masukkan kode VIP.");
-            if (!limitCheck.isVip && uploadedFiles.length > 1) return alert("Akun gratis maksimal 1 file/hari.");
-
-            const btn = document.getElementById('convert-btn');
-            const mainStatus = document.getElementById('status');
-            btn.disabled = true;
-            convertedBlobs = {};
-            mainStatus.innerText = "Memproses audio...";
-
-            for (let i = 0; i < uploadedFiles.length; i++) {
-                const file = uploadedFiles[i];
-                const el = document.getElementById(`status-file-${i}`);
-                const dl = document.getElementById(`download-btn-container-${i}`);
-                if (el) el.innerText = "Memproses...";
-                try {
-                    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-                    const buf = await ctx.decodeAudioData(await file.arrayBuffer());
-                    const start = (uploadedFiles.length === 1 && activeRegion) ? activeRegion.start : 0;
-                    const dur = (uploadedFiles.length === 1 && activeRegion) ? (activeRegion.end - activeRegion.start) : buf.duration;
-                    const sr = buf.sampleRate || 44100;
-                    const frames = Math.floor((dur * sr) / selectedSpeed);
-                    const off = new OfflineAudioContext(1, frames, sr);
-                    const src = off.createBufferSource();
-                    src.buffer = buf;
-                    src.playbackRate.value = selectedSpeed;
-                    src.connect(off.destination);
-                    src.start(0, start, dur);
-                    const rendered = await off.startRendering();
-                    const ch = rendered.getChannelData(0);
-                    const enc = new lamejs.Mp3Encoder(1, sr, 320);
-                    const samples = new Int16Array(ch.length);
-                    for (let j = 0; j < ch.length; j++) samples[j] = Math.max(-1, Math.min(1, ch[j])) * 0x7fff;
-                    const out = [];
-                    for (let j = 0; j < samples.length; j += 1152) {
-                        const b = enc.encodeBuffer(samples.subarray(j, j + 1152));
-                        if (b.length) out.push(b);
-                    }
-                    const end = enc.flush();
-                    if (end.length) out.push(end);
-                    const name = `${(file.name.replace(/\.[^.]+$/, ''))}_bypass.mp3`;
-                    convertedBlobs[i] = new Blob(out, { type: 'audio/mp3' });
-                    if (el) el.innerText = "Selesai";
-                    if (dl) dl.innerHTML = `<button onclick="downloadSingleMp3(${i},'${name}')" style="background:#00f0ff;color:#000;border:none;padding:3px 8px;border-radius:5px;font-weight:bold;cursor:pointer;font-size:11px;">Download</button>`;
-                    if (uploadedFiles.length === 1) downloadSingleMp3(i, name);
-                    if (!limitCheck.isVip) {
-                        localStorage.setItem('daily_usage_count', String(parseInt(localStorage.getItem('daily_usage_count') || '0', 10) + 1));
-                        checkVipAndLimit();
-                    }
-                } catch (e) {
-                    if (el) el.innerText = "Gagal";
-                }
-            }
-            mainStatus.innerText = "Selesai!";
-            btn.disabled = false;
-        }
-        checkVipAndLimit();
-    </script>
+  <script>
+    const DC_LINK = 'https://discord.gg/vR94pUcbvH';
+    const DC_ID = '811856334474444810';
+    function copyDcId() {
+      navigator.clipboard?.writeText(DC_ID);
+      alert('Discord ID disalin: ' + DC_ID);
+    }
+    function orderService(service) {
+      const msg = `ORDER VORTEXION\nLayanan: ${service}\nTarget DC ID: ${DC_ID}`;
+      navigator.clipboard?.writeText(msg);
+      window.open(DC_LINK, '_blank', 'noopener,noreferrer');
+    }
+  </script>
 </body>
 </html>
