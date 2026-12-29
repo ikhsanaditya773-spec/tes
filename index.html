@@ -1,457 +1,423 @@
 <!DOCTYPE html>
-<html lang="id" class="dark scroll-smooth">
+<html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VORTEXION — Digital Store & Creator Utilities</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            display: ['"Space Grotesk"', 'sans-serif'],
-          },
-          colors: {
-            obsidian: { 950: '#07070B', 900: '#0D0E15', 800: '#141622', 700: '#1E2132' }
-          }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox Audio Bypass & Converter — Vortexion</title>
+    <script src="https://unpkg.com/wavesurfer.js@7/dist/wavesurfer.min.js"></script>
+    <script src="https://unpkg.com/wavesurfer.js@7/dist/plugins/regions.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
+    <style>
+        :root {
+            --bg-dark: #070913;
+            --card-bg: #11162b;
+            --card-border: #2a3763;
+            --accent-cyan: #00f0ff;
+            --accent-green: #00ff88;
+            --accent-red: #ff3b3b;
+            --accent-gold: #ffd700;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
         }
-      }
-    }
-  </script>
-  <style>
-    body {
-      background-color: #07070B;
-      color: #F3F4F6;
-      background-image:
-        radial-gradient(circle at 80% 15%, rgba(139, 92, 246, 0.14), transparent 38%),
-        radial-gradient(circle at 20% 85%, rgba(245, 158, 11, 0.08), transparent 40%);
-    }
-    .glass-panel {
-      background: rgba(13, 14, 21, 0.8);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .glass-card {
-      background: linear-gradient(145deg, rgba(20, 22, 34, 0.92), rgba(13, 14, 21, 0.96));
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      transition: all 0.2s ease;
-    }
-    .glass-card:hover {
-      border-color: rgba(139, 92, 246, 0.45);
-      transform: translateY(-2px);
-    }
-  </style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.14), transparent 50%);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            width: 100%;
+            max-width: 650px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 0 35px rgba(0, 240, 255, 0.14);
+        }
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+            font-size: 12px;
+        }
+        .topbar a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        h1 {
+            font-size: 22px;
+            text-align: center;
+            margin-bottom: 15px;
+            color: var(--accent-cyan);
+            text-shadow: 0 0 14px rgba(0, 240, 255, 0.45);
+        }
+        .vip-section {
+            background: rgba(255, 215, 0, 0.06);
+            border: 1px dashed var(--accent-gold);
+            border-radius: 12px;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .vip-info { font-size: 12px; }
+        .vip-info span { display: block; font-weight: bold; color: var(--accent-gold); }
+        .vip-input-group { display: flex; gap: 6px; }
+        .vip-input {
+            padding: 6px 10px; border-radius: 6px; border: 1px solid var(--card-border);
+            background: #070913; color: #fff; font-size: 12px; width: 110px; outline: none; text-transform: uppercase;
+        }
+        .btn-vip {
+            padding: 6px 12px; border: none; border-radius: 6px;
+            background: var(--accent-gold); color: #000; font-weight: bold; font-size: 12px; cursor: pointer;
+        }
+        .tabs {
+            display: flex; gap: 10px; margin-bottom: 20px;
+            background: rgba(0, 0, 0, 0.25); padding: 5px; border-radius: 10px;
+        }
+        .tab-btn {
+            flex: 1; padding: 10px; background: transparent; border: none;
+            color: var(--text-muted); font-weight: 600; border-radius: 8px; cursor: pointer;
+        }
+        .tab-btn.active { background: var(--card-border); color: var(--accent-cyan); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .input-group { margin-bottom: 20px; }
+        .upload-box {
+            border: 2px dashed var(--card-border); border-radius: 12px; padding: 30px 20px;
+            text-align: center; cursor: pointer; background: rgba(0, 0, 0, 0.15);
+        }
+        .upload-box:hover { border-color: var(--accent-cyan); }
+        .yt-box { display: flex; gap: 10px; }
+        .yt-input {
+            flex: 1; padding: 12px; border-radius: 8px; border: 1px solid var(--card-border);
+            background: #070913; color: #fff; outline: none;
+        }
+        .btn-action {
+            padding: 10px 16px; border: none; border-radius: 8px;
+            background: var(--accent-cyan); color: #000; font-weight: bold; cursor: pointer;
+        }
+        .section-title { font-size: 14px; font-weight: 600; color: var(--text-muted); margin-bottom: 10px; }
+        .preset-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
+        .preset-card {
+            background: rgba(0, 0, 0, 0.25); border: 1px solid var(--card-border);
+            border-radius: 10px; padding: 12px; text-align: center; cursor: pointer;
+        }
+        .preset-card.active {
+            border-color: var(--accent-cyan); background: rgba(0, 240, 255, 0.14);
+            box-shadow: 0 0 14px rgba(0, 240, 255, 0.25);
+        }
+        .preset-title { font-weight: bold; font-size: 14px; }
+        .preset-speed { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+        #waveform-box, .file-list-box {
+            display: none; background: rgba(0, 0, 0, 0.25); border-radius: 12px;
+            padding: 15px; margin-bottom: 20px; border: 1px solid var(--card-border);
+        }
+        #waveform { width: 100%; margin-bottom: 10px; }
+        .player-controls { display: flex; gap: 10px; justify-content: center; }
+        .btn-small {
+            padding: 6px 14px; border-radius: 6px; border: 1px solid var(--card-border);
+            background: #11162b; color: #fff; cursor: pointer; font-size: 12px; font-weight: 600;
+        }
+        .file-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px; background: rgba(255, 255, 255, 0.04); border-radius: 8px; margin-bottom: 8px; font-size: 13px;
+        }
+        .file-item:last-child { margin-bottom: 0; }
+        .btn-convert {
+            width: 100%; padding: 14px; border: none; border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-green));
+            color: #000; font-size: 16px; font-weight: bold; cursor: pointer;
+            box-shadow: 0 0 22px rgba(0, 240, 255, 0.35);
+        }
+        .btn-convert:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+        #status { text-align: center; margin-top: 15px; font-weight: bold; font-size: 13px; min-height: 20px; }
+    </style>
 </head>
-<body class="antialiased selection:bg-violet-500 selection:text-white">
-  <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/70 z-30 hidden lg:hidden backdrop-blur-sm"></div>
+<body>
+    <div class="container">
+        <div class="topbar">
+            <a href="https://vortexion.biz.id">← Kembali ke Vortexion</a>
+            <a href="https://discord.gg/vR94pUcbvH" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+        </div>
+        <h1>Roblox Audio Bypass & Speed Changer</h1>
 
-  <div class="min-h-screen flex">
-    <!-- SIDEBAR -->
-    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 glass-panel border-r border-white/10 flex flex-col justify-between p-5 transition-transform duration-300 -translate-x-full lg:translate-x-0 overflow-y-auto">
-      <div>
-        <div class="flex items-center justify-between pb-5 border-b border-white/10">
-          <a href="#beranda" class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 via-indigo-600 to-amber-500 p-[1px]">
-              <div class="w-full h-full bg-obsidian-950 rounded-[11px] flex items-center justify-center font-display font-bold text-lg text-white">VX</div>
+        <div class="vip-section">
+            <div class="vip-info">
+                <span>Status Akun: <strong id="user-status-text" style="color: #fff;">Gratis</strong></span>
+                <span id="limit-info-text" style="color: var(--text-muted); font-weight: normal; margin-top:2px;">Kuota Hari Ini: 1/1 Lagu</span>
             </div>
-            <div>
-              <span class="font-display font-bold tracking-wider text-white text-base block leading-none">VORTEXION</span>
-              <span class="text-[11px] text-violet-400 font-medium tracking-widest uppercase mt-1 block">vortexion.biz.id</span>
+            <div class="vip-input-group" id="vip-form">
+                <input type="text" id="vip-code-input" class="vip-input" placeholder="Kode VIP">
+                <button class="btn-vip" onclick="activateVip()">Klaim</button>
             </div>
-          </a>
-          <button onclick="toggleSidebar()" class="lg:hidden text-gray-400 hover:text-white p-1">✕</button>
         </div>
 
-        <!-- VIP / Member Status -->
-        <div class="mt-5 p-3.5 rounded-2xl bg-obsidian-800/80 border border-white/10 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <p id="tierLabel" class="text-xs font-bold text-white">Status: Free Tier</p>
-              <p id="quotaSummary" class="text-[11px] text-gray-400">Music: 3/3 • Obf: 1/1</p>
-            </div>
-            <span id="tierBadge" class="px-2 py-0.5 rounded-md bg-white/10 text-gray-300 text-[10px] font-bold">FREE</span>
-          </div>
-          <button onclick="openVipModal()" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-obsidian-950 text-xs font-extrabold transition">
-            Upgrade VIP Selamanya
-          </button>
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('upload')">Upload File (Batch)</button>
+            <button class="tab-btn" onclick="switchTab('youtube')">Link YouTube</button>
         </div>
 
-        <nav class="mt-6 space-y-1 text-sm font-medium">
-          <a href="#beranda" class="block px-3 py-2.5 rounded-xl bg-violet-600/15 text-violet-300 border border-violet-500/25">Beranda</a>
-          <a href="#upload-music" class="block px-3 py-2.5 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white transition">Upload Music & Bayar</a>
-          <a href="#obfuscator" class="block px-3 py-2.5 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white transition">Lua Obfuscator</a>
-          <a href="#katalog" class="block px-3 py-2.5 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white transition">Katalog Vortexion</a>
-          <a href="https://discord.gg/vR94pUcbvH" target="_blank" rel="noopener noreferrer" class="block px-3 py-2.5 rounded-xl text-indigo-300 hover:bg-indigo-500/10 border border-indigo-500/20 transition">Discord Vortexion ↗</a>
-        </nav>
-      </div>
-
-      <div class="mt-6 pt-4 border-t border-white/10 text-[11px] text-gray-400 space-y-1">
-        <p class="font-semibold text-gray-200">Kontak Resmi</p>
-        <p>Discord: <a href="https://discord.gg/vR94pUcbvH" target="_blank" rel="noopener noreferrer" class="text-violet-300 underline">discord.gg/vR94pUcbvH</a></p>
-      </div>
-    </aside>
-
-    <!-- MAIN -->
-    <div class="flex-1 flex flex-col min-w-0">
-      <header class="sticky top-0 z-20 glass-panel border-b border-white/10 px-4 sm:px-8 py-3.5">
-        <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <button onclick="toggleSidebar()" class="lg:hidden p-2.5 rounded-xl bg-obsidian-800 border border-white/10 text-gray-200">☰</button>
-            <span class="text-xs font-semibold text-violet-300">VORTEXION HUB</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <a href="https://discord.gg/vR94pUcbvH" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition">
-              Join Discord ↗
-            </a>
-            <button onclick="toggleCart()" class="px-3.5 py-2 rounded-xl bg-obsidian-800 border border-violet-500/30 text-xs font-semibold text-white">
-              Keranjang (<span id="cartBadge">0</span>)
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <main class="flex-1 px-4 sm:px-8 py-8 max-w-6xl w-full mx-auto space-y-12">
-        <!-- HERO -->
-        <section id="beranda" class="rounded-3xl glass-panel border border-white/10 p-6 sm:p-10 space-y-5">
-          <span class="inline-flex px-3 py-1 rounded-full bg-violet-500/15 border border-violet-500/30 text-violet-300 text-xs font-semibold">
-            VORTEXION OFFICIAL • DISCORD SUPPORT
-          </span>
-          <h1 class="font-display text-3xl sm:text-5xl font-bold text-white leading-tight">
-            VORTEXION STORE, AUDIO UPLOAD & OBFUSCATOR.
-          </h1>
-          <p class="text-sm sm:text-base text-gray-400 max-w-2xl">
-            Semua order, tiket, dan bantuan langsung ke server Discord resmi Vortexion. Kuota harian dihitung otomatis per tanggal (client-side); VIP aktif selamanya setelah konfirmasi pembayaran.
-          </p>
-          <div class="flex flex-wrap gap-3 pt-1">
-            <a href="#upload-music" class="px-5 py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold transition">Upload Music</a>
-            <a href="#obfuscator" class="px-5 py-3 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-white/10 text-white text-xs font-bold transition">Lua Obfuscator</a>
-            <a href="https://discord.gg/vR94pUcbvH" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian-950 text-xs font-extrabold transition">
-              Server Discord Vortexion ↗
-            </a>
-          </div>
-        </section>
-
-        <!-- UPLOAD MUSIC & BAYAR -->
-        <section id="upload-music" class="rounded-3xl glass-panel border border-white/10 p-6 sm:p-8 space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <p class="text-xs font-bold tracking-widest text-violet-400 uppercase">Audio Queue & Payment</p>
-              <h2 class="font-display text-2xl font-bold text-white">Upload Music & Bayar</h2>
+        <div id="tab-upload" class="tab-content active">
+            <div class="input-group">
+                <div class="upload-box" onclick="document.getElementById('file-input').click()">
+                    <p style="font-weight: 600;">Klik untuk memilih file musik MP3</p>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Bisa pilih banyak file atau tambahkan bertahap</p>
+                </div>
+                <input type="file" id="file-input" accept="audio/*" multiple style="display: none;" onchange="handleFileSelection(event)">
             </div>
-            <span id="musicQuotaPill" class="px-3 py-1.5 rounded-xl bg-obsidian-800 border border-white/10 text-xs font-semibold text-amber-300"></span>
-          </div>
-
-          <form onsubmit="handleMusicUpload(event)" class="grid md:grid-cols-3 gap-4">
-            <input type="text" id="musicTitle" required placeholder="Judul lagu / track" class="px-4 py-3 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:outline-none focus:border-violet-500" />
-            <input type="file" id="musicFile" accept="audio/*" required class="px-3 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-xs text-gray-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-violet-600 file:text-white file:font-semibold" />
-            <button type="submit" class="px-5 py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold transition">
-              Submit & Buat Invoice Order
-            </button>
-          </form>
-
-          <div id="musicHistory" class="space-y-2 text-xs"></div>
-        </section>
-
-        <!-- OBFUSCATOR -->
-        <section id="obfuscator" class="rounded-3xl glass-panel border border-white/10 p-6 sm:p-8 space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <p class="text-xs font-bold tracking-widest text-amber-400 uppercase">Script Protection</p>
-              <h2 class="font-display text-2xl font-bold text-white">Lua Obfuscator</h2>
-            </div>
-            <span id="obfQuotaPill" class="px-3 py-1.5 rounded-xl bg-obsidian-800 border border-white/10 text-xs font-semibold text-amber-300"></span>
-          </div>
-
-          <textarea id="luaInput" rows="5" placeholder="-- Tempel kode Luau/Lua di sini..." class="w-full p-4 rounded-2xl bg-obsidian-950 border border-white/10 font-mono text-xs text-gray-200 focus:outline-none focus:border-violet-500"></textarea>
-          <div class="flex flex-wrap items-center gap-3">
-            <button onclick="runObfuscate()" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian-950 text-xs font-extrabold transition">
-              Obfuscate Script
-            </button>
-            <button onclick="copyObfOutput()" class="px-4 py-3 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-white/10 text-xs font-semibold text-white transition">
-              Salin Hasil
-            </button>
-          </div>
-          <textarea id="luaOutput" rows="4" readonly placeholder="Hasil encode/obfuscate muncul di sini..." class="w-full p-4 rounded-2xl bg-obsidian-950/70 border border-white/10 font-mono text-xs text-emerald-300"></textarea>
-        </section>
-
-        <!-- KATALOG VORTEXION -->
-        <section id="katalog" class="space-y-5">
-          <div>
-            <p class="text-xs font-bold tracking-widest text-violet-400 uppercase">Official Packages</p>
-            <h2 class="font-display text-2xl font-bold text-white">Paket & VIP Vortexion</h2>
-          </div>
-          <div id="productGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-        </section>
-      </main>
-
-      <footer class="border-t border-white/10 py-6 px-4 sm:px-8 text-xs text-gray-500">
-        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between gap-2">
-          <span>© 2026 VORTEXION • vortexion.biz.id</span>
-          <a href="https://discord.gg/vR94pUcbvH" target="_blank" rel="noopener noreferrer" class="text-indigo-300 hover:underline">discord.gg/vR94pUcbvH</a>
         </div>
-      </footer>
+
+        <div id="tab-youtube" class="tab-content">
+            <div class="input-group">
+                <div class="yt-box">
+                    <input type="text" id="yt-url" class="yt-input" placeholder="Tempel link YouTube di sini...">
+                    <button class="btn-action" onclick="fetchYouTubeAudio()">Muat Audio</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title">Pilih Preset Speed Bypass:</div>
+        <div class="preset-grid">
+            <div id="preset-card-v1" class="preset-card active" onclick="selectPreset('v1')"><div class="preset-title">v1</div><div class="preset-speed">2.3255x</div></div>
+            <div id="preset-card-v2" class="preset-card" onclick="selectPreset('v2')"><div class="preset-title">v2</div><div class="preset-speed">2.0833x</div></div>
+            <div id="preset-card-v3" class="preset-card" onclick="selectPreset('v3')"><div class="preset-title">v3</div><div class="preset-speed">2.7027x</div></div>
+            <div id="preset-card-v4" class="preset-card" onclick="selectPreset('v4')"><div class="preset-title">v4</div><div class="preset-speed">1.4285x</div></div>
+        </div>
+
+        <div id="file-list-box" class="file-list-box">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <div class="section-title" style="margin-bottom:0;">Antrean File (<span id="file-count">0</span>):</div>
+                <button onclick="clearAllFiles()" style="background: rgba(255,59,59,0.2); border: 1px solid var(--accent-red); color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: bold; cursor: pointer;">Clear Antrean</button>
+            </div>
+            <div id="file-items-container"></div>
+        </div>
+
+        <div id="waveform-box">
+            <div class="section-title">Pratinjau & Potong Audio (Single File):</div>
+            <div id="waveform"></div>
+            <div class="player-controls">
+                <button class="btn-small" onclick="togglePlay()">Play / Pause</button>
+                <button class="btn-small" onclick="stopAudio()">Stop</button>
+            </div>
+        </div>
+
+        <button id="convert-btn" class="btn-convert" onclick="startProcessing()">MULAI KONVERSI MP3</button>
+        <div id="status"></div>
     </div>
-  </div>
 
-  <!-- CART DRAWER -->
-  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
-    <div onclick="toggleCart()" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
-    <div class="absolute right-0 top-0 h-full w-full max-w-md bg-obsidian-900 border-l border-white/10 p-6 flex flex-col justify-between">
-      <div>
-        <div class="flex items-center justify-between pb-4 border-b border-white/10">
-          <h3 class="font-display text-lg font-bold text-white">Keranjang & Pembayaran</h3>
-          <button onclick="toggleCart()" class="text-gray-400 hover:text-white">✕</button>
-        </div>
-        <div id="cartItems" class="mt-4 space-y-2.5 max-h-[55vh] overflow-y-auto"></div>
-      </div>
-      <div class="pt-4 border-t border-white/10 space-y-3">
-        <input type="text" id="buyerDc" placeholder="Username Discord kamu (wajib untuk verifikasi)" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-xs text-white" />
-        <div class="flex justify-between text-xs">
-          <span class="text-gray-400">Total</span>
-          <span id="cartTotal" class="font-display text-lg font-bold text-amber-400">Rp 0</span>
-        </div>
-        <button onclick="checkoutDiscord()" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">
-          Salin Order & Buka Discord Vortexion
-        </button>
-      </div>
-    </div>
-  </div>
+    <script>
+        const SECRET_VIP_CODE = "ROBLOXVIP";
+        const bypassSpeeds = { v1: 2.3255, v2: 2.0833, v3: 2.7027, v4: 1.4285 };
+        let selectedSpeed = bypassSpeeds.v1;
+        let uploadedFiles = [];
+        let convertedBlobs = {};
+        let wavesurfer = null, wsRegions = null, activeRegion = null;
 
-  <!-- VIP MODAL -->
-  <div id="vipModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
-    <div onclick="closeVipModal()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
-    <div class="relative w-full max-w-md rounded-3xl bg-obsidian-900 border border-white/15 p-6 z-10 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="font-display text-xl font-bold text-white">VIP Selamanya Vortexion</h3>
-        <button onclick="closeVipModal()" class="text-gray-400 hover:text-white">✕</button>
-      </div>
-      <p class="text-xs text-gray-300 leading-relaxed">
-        Dapatkan <strong>Unlimited Upload Music</strong> dan <strong>Unlimited Lua Obfuscator</strong> selamanya. Masukkan ke keranjang, bayar via tiket di <a href="https://discord.gg/vR94pUcbvH" target="_blank" rel="noopener noreferrer" class="text-indigo-300 underline">discord.gg/vR94pUcbvH</a>, lalu masukkan kode aktivasi VIP dari admin jika sudah dikonfirmasi.
-      </p>
-      <div class="flex gap-2">
-        <button onclick="addProduct('vip-lifetime'); closeVipModal(); toggleCart();" class="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian-950 text-xs font-extrabold">
-          Tambah VIP ke Keranjang
-        </button>
-      </div>
-      <div class="pt-3 border-t border-white/10 flex gap-2">
-        <input type="text" id="vipCodeInput" placeholder="Kode aktivasi VIP (opsional)" class="flex-1 px-3 py-2 rounded-xl bg-obsidian-950 border border-white/10 text-xs text-white" />
-        <button onclick="activateVipCode()" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold">Aktifkan</button>
-      </div>
-    </div>
-  </div>
+        function checkVipAndLimit() {
+            const isVip = localStorage.getItem('is_vip') === 'true';
+            const today = new Date().toISOString().split('T')[0];
+            if (localStorage.getItem('last_convert_date') !== today) {
+                localStorage.setItem('last_convert_date', today);
+                localStorage.setItem('daily_usage_count', '0');
+            }
+            const usageCount = parseInt(localStorage.getItem('daily_usage_count') || '0', 10);
+            const userStatusText = document.getElementById('user-status-text');
+            const limitInfoText = document.getElementById('limit-info-text');
+            const vipForm = document.getElementById('vip-form');
 
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-obsidian-800 border border-violet-500/40 text-xs font-semibold text-white shadow-xl"></div>
-
-  <script>
-    const DISCORD_INVITE = 'https://discord.gg/vR94pUcbvH';
-    const MUSIC_DAILY_LIMIT = 3;
-    const OBF_DAILY_LIMIT = 1;
-    const products = [
-      { id: 'vip-lifetime', name: 'VIP Selamanya (Unlimited Music + Obfuscator)', price: 75000, badge: 'VIP LIFETIME', desc: 'Akses upload musik tanpa batas dan obfuscator tanpa batas selamanya.' },
-      { id: 'music-pack', name: 'Paket Upload Audio & Sync Queue (10 Track)', price: 35000, badge: 'AUDIO', desc: 'Antrean prioritas upload & konversi audio untuk kebutuhan event Vortexion.' },
-      { id: 'lua-bundle', name: 'Luau Utility & Leaderboard Bundle', price: 65000, badge: 'SCRIPT', desc: 'Kumpulan modul Luau siap pakai untuk proyek komunitas.' }
-    ];
-
-    let cart = [];
-
-    function todayKey() {
-      return new Date().toISOString().slice(0, 10);
-    }
-
-    function getState() {
-      const def = { date: todayKey(), musicUsed: 0, obfUsed: 0, vip: false, uploads: [] };
-      try {
-        const raw = JSON.parse(localStorage.getItem('vx_state') || 'null');
-        if (!raw) return def;
-        if (raw.date !== todayKey()) {
-          return { ...def, vip: Boolean(raw.vip), uploads: raw.uploads || [] };
+            if (isVip) {
+                userStatusText.innerText = "VIP Member Unlimited";
+                userStatusText.style.color = "var(--accent-gold)";
+                limitInfoText.innerText = "Bebas konversi lagu sepuasnya!";
+                vipForm.style.display = "none";
+                return { canProcess: true, isVip: true };
+            }
+            userStatusText.innerText = "Gratis";
+            const sisa = Math.max(0, 1 - usageCount);
+            limitInfoText.innerText = `Kuota Hari Ini: ${sisa}/1 Lagu`;
+            return { canProcess: usageCount < 1, isVip: false };
         }
-        return { ...def, ...raw };
-      } catch {
-        return def;
-      }
-    }
 
-    function saveState(st) {
-      localStorage.setItem('vx_state', JSON.stringify(st));
-      refreshQuotaUI();
-    }
+        function activateVip() {
+            const code = document.getElementById('vip-code-input').value.trim().toUpperCase();
+            if (code === SECRET_VIP_CODE) {
+                localStorage.setItem('is_vip', 'true');
+                alert("VIP aktif!");
+                checkVipAndLimit();
+            } else {
+                alert("Kode VIP salah.");
+            }
+        }
 
-    function fmtRp(n) {
-      return 'Rp ' + n.toLocaleString('id-ID');
-    }
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', (tab === 'upload' && i === 0) || (tab === 'youtube' && i === 1)));
+            document.getElementById('tab-upload').classList.toggle('active', tab === 'upload');
+            document.getElementById('tab-youtube').classList.toggle('active', tab === 'youtube');
+        }
 
-    function toast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(window._t);
-      window._t = setTimeout(() => el.classList.add('hidden'), 3000);
-    }
+        function selectPreset(v) {
+            selectedSpeed = bypassSpeeds[v];
+            document.querySelectorAll('.preset-card').forEach(c => c.classList.remove('active'));
+            document.getElementById(`preset-card-${v}`).classList.add('active');
+            if (wavesurfer) wavesurfer.setPlaybackRate(selectedSpeed);
+        }
 
-    function refreshQuotaUI() {
-      const st = getState();
-      const musicLeft = st.vip ? 'Unlimited' : `${Math.max(0, MUSIC_DAILY_LIMIT - st.musicUsed)}/${MUSIC_DAILY_LIMIT}`;
-      const obfLeft = st.vip ? 'Unlimited' : `${Math.max(0, OBF_DAILY_LIMIT - st.obfUsed)}/${OBF_DAILY_LIMIT}`;
+        function handleFileSelection(e) {
+            const files = Array.from(e.target.files || []);
+            if (!files.length) return;
+            uploadedFiles = [...uploadedFiles, ...files];
+            convertedBlobs = {};
+            renderFileList();
+            e.target.value = '';
+        }
 
-      document.getElementById('tierLabel').textContent = st.vip ? 'Status: VIP Selamanya' : 'Status: Free Tier';
-      document.getElementById('tierBadge').textContent = st.vip ? 'VIP' : 'FREE';
-      document.getElementById('tierBadge').className = st.vip
-        ? 'px-2 py-0.5 rounded-md bg-amber-500 text-obsidian-950 text-[10px] font-extrabold'
-        : 'px-2 py-0.5 rounded-md bg-white/10 text-gray-300 text-[10px] font-bold';
-      document.getElementById('quotaSummary').textContent = `Music: ${musicLeft} • Obf: ${obfLeft}`;
-      document.getElementById('musicQuotaPill').textContent = st.vip ? 'VIP: Unlimited Upload/Hari' : `Jatah hari ini: ${musicLeft} upload`;
-      document.getElementById('obfQuotaPill').textContent = st.vip ? 'VIP: Unlimited Obfuscate/Hari' : `Jatah hari ini: ${obfLeft} obfuscate`;
+        function renderFileList() {
+            document.getElementById('file-count').innerText = uploadedFiles.length;
+            const c = document.getElementById('file-items-container');
+            c.innerHTML = "";
+            if (!uploadedFiles.length) {
+                document.getElementById('file-list-box').style.display = 'none';
+                document.getElementById('waveform-box').style.display = 'none';
+                return;
+            }
+            document.getElementById('file-list-box').style.display = 'block';
+            uploadedFiles.forEach((f, idx) => {
+                const row = document.createElement('div');
+                row.className = 'file-item';
+                row.innerHTML = `<span>${f.name}</span><div style="display:flex;gap:8px;align-items:center;"><span id="status-file-${idx}" style="color:var(--text-muted);font-size:12px;">Menunggu...</span><span id="download-btn-container-${idx}"></span><button onclick="removeSingleFile(${idx})" style="background:none;border:none;color:var(--accent-red);cursor:pointer;">✕</button></div>`;
+                c.appendChild(row);
+            });
+            if (uploadedFiles.length === 1) {
+                document.getElementById('waveform-box').style.display = 'block';
+                uploadedFiles[0].arrayBuffer().then(initWaveform);
+            } else {
+                document.getElementById('waveform-box').style.display = 'none';
+            }
+        }
 
-      const hist = document.getElementById('musicHistory');
-      hist.innerHTML = st.uploads.slice(-5).reverse().map(u =>
-        `<div class="p-3 rounded-xl bg-obsidian-800/80 border border-white/10 flex justify-between">
-          <span class="text-white font-semibold">${u.title} (${u.fileName})</span>
-          <span class="text-amber-300">${u.date}</span>
-        </div>`
-      ).join('');
-    }
+        function removeSingleFile(i) { uploadedFiles.splice(i, 1); convertedBlobs = {}; renderFileList(); }
+        function clearAllFiles() { uploadedFiles = []; convertedBlobs = {}; if (wavesurfer) { wavesurfer.destroy(); wavesurfer = null; } renderFileList(); }
 
-    function handleMusicUpload(e) {
-      e.preventDefault();
-      const st = getState();
-      if (!st.vip && st.musicUsed >= MUSIC_DAILY_LIMIT) {
-        toast('Jatah 3 upload musik/hari sudah habis. Upgrade VIP untuk unlimited!');
-        openVipModal();
-        return;
-      }
-      const title = document.getElementById('musicTitle').value.trim();
-      const file = document.getElementById('musicFile').files[0];
-      if (!title || !file) return;
+        async function fetchYouTubeAudio() {
+            const url = document.getElementById('yt-url').value.trim();
+            const status = document.getElementById('status');
+            if (!url) return (status.innerText = "Masukkan link YouTube.");
+            status.innerText = "Memproses link...";
+            try {
+                const r = await fetch('https://api.cobalt.tools/api/json', {
+                    method: 'POST',
+                    headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url, isAudioOnly: true })
+                });
+                const d = await r.json();
+                if (!d.url) throw new Error("Gagal ekstrak audio.");
+                const buf = await (await fetch(d.url)).arrayBuffer();
+                uploadedFiles = [new File([buf], "yt_audio.mp3", { type: "audio/mp3" })];
+                convertedBlobs = {};
+                renderFileList();
+                status.innerText = "Audio YouTube siap.";
+            } catch (e) {
+                status.innerText = "Error: " + e.message;
+            }
+        }
 
-      if (!st.vip) st.musicUsed += 1;
-      st.uploads.push({ title, fileName: file.name, date: todayKey() });
-      saveState(st);
+        async function initWaveform(arrayBuffer) {
+            if (wavesurfer) wavesurfer.destroy();
+            wavesurfer = WaveSurfer.create({ container: '#waveform', waveColor: '#005577', progressColor: '#00f0ff', height: 80 });
+            wsRegions = wavesurfer.registerPlugin(WaveSurfer.Regions.create());
+            wavesurfer.loadBlob(new Blob([arrayBuffer], { type: 'audio/mp3' }));
+            wavesurfer.on('ready', () => {
+                wsRegions.clearRegions();
+                activeRegion = wsRegions.addRegion({ start: 0, end: wavesurfer.getDuration(), color: 'rgba(0,255,136,0.25)' });
+            });
+        }
+        function togglePlay() { wavesurfer?.playPause(); }
+        function stopAudio() { wavesurfer?.stop(); }
 
-      const note = `UPLOAD MUSIC VORTEXION\nJudul: ${title}\nFile: ${file.name}\nTier: ${st.vip ? 'VIP Unlimited' : `Free (${st.musicUsed}/${MUSIC_DAILY_LIMIT})`}`;
-      navigator.clipboard?.writeText(note);
-      toast('Tercatat & detail disalin. Kirim ke tiket Discord Vortexion.');
-      e.target.reset();
-    }
+        function downloadSingleMp3(idx, fileName) {
+            if (!convertedBlobs[idx]) return;
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(convertedBlobs[idx]);
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
 
-    function runObfuscate() {
-      const st = getState();
-      if (!st.vip && st.obfUsed >= OBF_DAILY_LIMIT) {
-        toast('Jatah 1 obfuscate/hari sudah habis. Upgrade VIP untuk unlimited!');
-        openVipModal();
-        return;
-      }
-      const src = document.getElementById('luaInput').value.trim();
-      if (!src) {
-        toast('Masukkan kode Lua terlebih dahulu.');
-        return;
-      }
-      const bytes = Array.from(new TextEncoder().encode(src)).map(b => '\\' + b);
-      const out = `return (function()\n  local _vx = load or loadstring\n  return _vx("${bytes.join('')}")()\nend)()`;
-      document.getElementById('luaOutput').value = out;
+        async function startProcessing() {
+            if (!uploadedFiles.length) return alert("Pilih file MP3 dulu.");
+            const limitCheck = checkVipAndLimit();
+            if (!limitCheck.canProcess) return alert("Kuota harian habis. Masukkan kode VIP.");
+            if (!limitCheck.isVip && uploadedFiles.length > 1) return alert("Akun gratis maksimal 1 file/hari.");
 
-      if (!st.vip) st.obfUsed += 1;
-      saveState(st);
-      toast('Obfuscate selesai.');
-    }
+            const btn = document.getElementById('convert-btn');
+            const mainStatus = document.getElementById('status');
+            btn.disabled = true;
+            convertedBlobs = {};
+            mainStatus.innerText = "Memproses audio...";
 
-    function copyObfOutput() {
-      const val = document.getElementById('luaOutput').value;
-      if (!val) return;
-      navigator.clipboard?.writeText(val);
-      toast('Hasil obfuscate disalin.');
-    }
-
-    function renderProducts() {
-      document.getElementById('productGrid').innerHTML = products.map(p => `
-        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
-          <div>
-            <span class="px-2.5 py-1 rounded-md bg-violet-500/15 border border-violet-500/25 text-violet-300 text-[10px] font-bold">${p.badge}</span>
-            <h3 class="font-display text-lg font-bold text-white mt-3">${p.name}</h3>
-            <p class="text-xs text-gray-400 mt-2">${p.desc}</p>
-          </div>
-          <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
-            <span class="font-display font-bold text-amber-400">${fmtRp(p.price)}</span>
-            <button onclick="addProduct('${p.id}')" class="px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold">+ Keranjang</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function addProduct(id) {
-      const p = products.find(x => x.id === id);
-      if (!p) return;
-      const found = cart.find(x => x.id === id);
-      if (found) found.qty += 1;
-      else cart.push({ ...p, qty: 1 });
-      renderCart();
-      toast(`${p.name} ditambahkan.`);
-    }
-
-    function renderCart() {
-      document.getElementById('cartBadge').textContent = cart.reduce((a, b) => a + b.qty, 0);
-      const total = cart.reduce((a, b) => a + b.price * b.qty, 0);
-      document.getElementById('cartTotal').textContent = fmtRp(total);
-      document.getElementById('cartItems').innerHTML = cart.length
-        ? cart.map((item, idx) => `
-          <div class="p-3 rounded-xl bg-obsidian-800 border border-white/10 flex justify-between items-center text-xs">
-            <div>
-              <p class="font-bold text-white">${item.name}</p>
-              <p class="text-amber-300">${fmtRp(item.price)} × ${item.qty}</p>
-            </div>
-            <button onclick="cart.splice(${idx},1); renderCart();" class="text-red-400">Hapus</button>
-          </div>
-        `).join('')
-        : '<p class="text-xs text-gray-500 text-center py-8">Keranjang kosong.</p>';
-    }
-
-    function checkoutDiscord() {
-      if (!cart.length) return toast('Keranjang masih kosong.');
-      const dc = document.getElementById('buyerDc').value.trim() || 'Belum diisi';
-      const total = cart.reduce((a, b) => a + b.price * b.qty, 0);
-      const lines = cart.map((i, n) => `${n + 1}. ${i.name} (${i.qty}x) - ${fmtRp(i.price * i.qty)}`).join('\n');
-      const text = `ORDER VORTEXION\nDiscord: ${dc}\n${lines}\nTotal: ${fmtRp(total)}`;
-      navigator.clipboard?.writeText(text);
-      window.open(DISCORD_INVITE, '_blank', 'noopener,noreferrer');
-      toast('Format order disalin. Silakan paste di Discord Vortexion.');
-    }
-
-    function activateVipCode() {
-      const code = document.getElementById('vipCodeInput').value.trim().toUpperCase();
-      if (code === 'VORTEXION-VIP') {
-        const st = getState();
-        st.vip = true;
-        saveState(st);
-        closeVipModal();
-        toast('VIP Selamanya aktif!');
-      } else {
-        toast('Kode tidak valid. Konfirmasi pembayaran di Discord Vortexion.');
-      }
-    }
-
-    function toggleCart() { document.getElementById('cartDrawer').classList.toggle('hidden'); }
-    function toggleSidebar() {
-      document.getElementById('sidebar').classList.toggle('-translate-x-full');
-      document.getElementById('sidebarOverlay').classList.toggle('hidden');
-    }
-    function openVipModal() {
-      const m = document.getElementById('vipModal');
-      m.classList.remove('hidden'); m.classList.add('flex');
-    }
-    function closeVipModal() {
-      const m = document.getElementById('vipModal');
-      m.classList.add('hidden'); m.classList.remove('flex');
-    }
-
-    renderProducts();
-    renderCart();
-    refreshQuotaUI();
-  </script>
+            for (let i = 0; i < uploadedFiles.length; i++) {
+                const file = uploadedFiles[i];
+                const el = document.getElementById(`status-file-${i}`);
+                const dl = document.getElementById(`download-btn-container-${i}`);
+                if (el) el.innerText = "Memproses...";
+                try {
+                    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                    const buf = await ctx.decodeAudioData(await file.arrayBuffer());
+                    const start = (uploadedFiles.length === 1 && activeRegion) ? activeRegion.start : 0;
+                    const dur = (uploadedFiles.length === 1 && activeRegion) ? (activeRegion.end - activeRegion.start) : buf.duration;
+                    const sr = buf.sampleRate || 44100;
+                    const frames = Math.floor((dur * sr) / selectedSpeed);
+                    const off = new OfflineAudioContext(1, frames, sr);
+                    const src = off.createBufferSource();
+                    src.buffer = buf;
+                    src.playbackRate.value = selectedSpeed;
+                    src.connect(off.destination);
+                    src.start(0, start, dur);
+                    const rendered = await off.startRendering();
+                    const ch = rendered.getChannelData(0);
+                    const enc = new lamejs.Mp3Encoder(1, sr, 320);
+                    const samples = new Int16Array(ch.length);
+                    for (let j = 0; j < ch.length; j++) samples[j] = Math.max(-1, Math.min(1, ch[j])) * 0x7fff;
+                    const out = [];
+                    for (let j = 0; j < samples.length; j += 1152) {
+                        const b = enc.encodeBuffer(samples.subarray(j, j + 1152));
+                        if (b.length) out.push(b);
+                    }
+                    const end = enc.flush();
+                    if (end.length) out.push(end);
+                    const name = `${(file.name.replace(/\.[^.]+$/, ''))}_bypass.mp3`;
+                    convertedBlobs[i] = new Blob(out, { type: 'audio/mp3' });
+                    if (el) el.innerText = "Selesai";
+                    if (dl) dl.innerHTML = `<button onclick="downloadSingleMp3(${i},'${name}')" style="background:#00f0ff;color:#000;border:none;padding:3px 8px;border-radius:5px;font-weight:bold;cursor:pointer;font-size:11px;">Download</button>`;
+                    if (uploadedFiles.length === 1) downloadSingleMp3(i, name);
+                    if (!limitCheck.isVip) {
+                        localStorage.setItem('daily_usage_count', String(parseInt(localStorage.getItem('daily_usage_count') || '0', 10) + 1));
+                        checkVipAndLimit();
+                    }
+                } catch (e) {
+                    if (el) el.innerText = "Gagal";
+                }
+            }
+            mainStatus.innerText = "Selesai!";
+            btn.disabled = false;
+        }
+        checkVipAndLimit();
+    </script>
 </body>
 </html>
