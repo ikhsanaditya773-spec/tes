@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VORTEXION — Digital Store & Roblox Creative Studio</title>
+  <title>VORTEXION — Digital Store & Creator Utilities</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,18 +18,7 @@
             display: ['"Space Grotesk"', 'sans-serif'],
           },
           colors: {
-            obsidian: {
-              950: '#07070B',
-              900: '#0D0E15',
-              800: '#141622',
-              700: '#1E2132',
-            },
-            vortex: {
-              violet: '#8B5CF6',
-              indigo: '#6366F1',
-              amber: '#F59E0B',
-              cyan: '#06B6D4'
-            }
+            obsidian: { 950: '#07070B', 900: '#0D0E15', 800: '#141622', 700: '#1E2132' }
           }
         }
       }
@@ -39,816 +28,430 @@
     body {
       background-color: #07070B;
       color: #F3F4F6;
-      background-image: 
+      background-image:
         radial-gradient(circle at 80% 15%, rgba(139, 92, 246, 0.14), transparent 38%),
         radial-gradient(circle at 20% 85%, rgba(245, 158, 11, 0.08), transparent 40%);
     }
     .glass-panel {
-      background: rgba(13, 14, 21, 0.78);
+      background: rgba(13, 14, 21, 0.8);
       backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
     .glass-card {
-      background: linear-gradient(145deg, rgba(20, 22, 34, 0.9), rgba(13, 14, 21, 0.95));
+      background: linear-gradient(145deg, rgba(20, 22, 34, 0.92), rgba(13, 14, 21, 0.96));
       border: 1px solid rgba(255, 255, 255, 0.07);
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: all 0.2s ease;
     }
     .glass-card:hover {
       border-color: rgba(139, 92, 246, 0.45);
-      transform: translateY(-4px);
-      box-shadow: 0 16px 36px -10px rgba(139, 92, 246, 0.22);
+      transform: translateY(-2px);
     }
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    @keyframes spinReverse {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
-    }
-    .orbit-1 { animation: spinSlow 24s linear infinite; }
-    .orbit-2 { animation: spinReverse 18s linear infinite; }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #07070B; }
-    ::-webkit-scrollbar-thumb { background: #26293D; border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #8B5CF6; }
   </style>
 </head>
 <body class="antialiased selection:bg-violet-500 selection:text-white">
-
-  <!-- MOBILE OVERLAY -->
   <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/70 z-30 hidden lg:hidden backdrop-blur-sm"></div>
 
   <div class="min-h-screen flex">
-    <!-- SIDEBAR NAVIGATION -->
+    <!-- SIDEBAR -->
     <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 glass-panel border-r border-white/10 flex flex-col justify-between p-5 transition-transform duration-300 -translate-x-full lg:translate-x-0 overflow-y-auto">
       <div>
-        <!-- Brand Header -->
         <div class="flex items-center justify-between pb-5 border-b border-white/10">
-          <a href="#" class="flex items-center gap-3 group">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 via-indigo-600 to-amber-500 p-[1px] shadow-lg shadow-violet-600/25">
-              <div class="w-full h-full bg-obsidian-950 rounded-[11px] flex items-center justify-center font-display font-bold text-lg text-white group-hover:text-amber-400 transition">
-                VX
-              </div>
+          <a href="#beranda" class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-600 via-indigo-600 to-amber-500 p-[1px]">
+              <div class="w-full h-full bg-obsidian-950 rounded-[11px] flex items-center justify-center font-display font-bold text-lg text-white">VX</div>
             </div>
             <div>
               <span class="font-display font-bold tracking-wider text-white text-base block leading-none">VORTEXION</span>
-              <span class="text-[11px] text-violet-400 font-medium tracking-widest uppercase mt-1 block">Digital & Studio</span>
+              <span class="text-[11px] text-violet-400 font-medium tracking-widest uppercase mt-1 block">vortexion.biz.id</span>
             </div>
           </a>
-          <button onclick="toggleSidebar()" class="lg:hidden text-gray-400 hover:text-white p-1">
-            ✕
+          <button onclick="toggleSidebar()" class="lg:hidden text-gray-400 hover:text-white p-1">✕</button>
+        </div>
+
+        <!-- VIP / Member Status -->
+        <div class="mt-5 p-3.5 rounded-2xl bg-obsidian-800/80 border border-white/10 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p id="tierLabel" class="text-xs font-bold text-white">Status: Free Tier</p>
+              <p id="quotaSummary" class="text-[11px] text-gray-400">Music: 3/3 • Obf: 1/1</p>
+            </div>
+            <span id="tierBadge" class="px-2 py-0.5 rounded-md bg-white/10 text-gray-300 text-[10px] font-bold">FREE</span>
+          </div>
+          <button onclick="openVipModal()" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-obsidian-950 text-xs font-extrabold transition">
+            Upgrade VIP Selamanya
           </button>
         </div>
 
-        <!-- Client Status Box -->
-        <div class="mt-5 p-3.5 rounded-2xl bg-obsidian-800/80 border border-white/10">
-          <div class="flex items-center gap-3">
-            <div id="userAvatar" class="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-500 to-violet-600 flex items-center justify-center font-display font-bold text-obsidian-950 text-sm">
-              VX
-            </div>
-            <div class="overflow-hidden">
-              <p id="userNameDisplay" class="text-sm font-semibold text-white truncate">Guest Visitor</p>
-              <p id="userRoleDisplay" class="text-xs text-gray-400 truncate">Akses Katalog & Order</p>
-            </div>
-          </div>
-          <button onclick="openAuthModal()" id="authSidebarBtn" class="mt-3 w-full py-2 px-3 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white text-xs font-semibold tracking-wide transition shadow-md shadow-violet-600/20">
-            Masuk / Daftar Member
-          </button>
-        </div>
-
-        <!-- Language Switcher -->
-        <div class="mt-4 flex items-center justify-between px-3 py-2.5 rounded-xl bg-obsidian-800/50 border border-white/5">
-          <span class="text-xs text-gray-400 font-medium" data-i18n="langLabel">Bahasa</span>
-          <div class="flex items-center bg-obsidian-950 p-1 rounded-lg border border-white/10">
-            <button onclick="setLang('id')" id="btnLangID" class="px-2.5 py-1 rounded-md text-[11px] font-bold bg-violet-600 text-white transition">ID</button>
-            <button onclick="setLang('en')" id="btnLangEN" class="px-2.5 py-1 rounded-md text-[11px] font-bold text-gray-400 hover:text-white transition">EN</button>
-          </div>
-        </div>
-
-        <!-- Navigation Menu -->
-        <div class="mt-6">
-          <p class="px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-gray-500 mb-2.5">Navigasi Utama</p>
-          <nav class="space-y-1">
-            <a href="#beranda" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-violet-600/15 text-violet-300 border border-violet-500/25 text-sm font-medium">
-              <span class="w-6 h-6 rounded-lg bg-violet-500/20 flex items-center justify-center text-xs font-bold text-violet-300">B</span>
-              <span data-i18n="navHome">Beranda</span>
-            </a>
-            <a href="#katalog" onclick="filterCategory('all')" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white text-sm font-medium transition">
-              <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center text-xs font-bold text-gray-400">K</span>
-              <span data-i18n="navCatalog">Katalog Produk</span>
-            </a>
-            <a href="#layanan" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white text-sm font-medium transition">
-              <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center text-xs font-bold text-gray-400">L</span>
-              <span data-i18n="navServices">Layanan Custom Studio</span>
-            </a>
-            <a href="#katalog" onclick="filterCategory('topup')" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white text-sm font-medium transition">
-              <span class="w-6 h-6 rounded-lg bg-amber-500/15 flex items-center justify-center text-xs font-bold text-amber-400">R</span>
-              <span>Top Up & Limited</span>
-            </a>
-            <a href="#showcase" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white text-sm font-medium transition">
-              <span class="w-6 h-6 rounded-lg bg-cyan-500/15 flex items-center justify-center text-xs font-bold text-cyan-400">P</span>
-              <span>Showcase & Progress</span>
-            </a>
-            <a href="#testimoni" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white text-sm font-medium transition">
-              <span class="w-6 h-6 rounded-lg bg-emerald-500/15 flex items-center justify-center text-xs font-bold text-emerald-400">★</span>
-              <span>Testimoni & Rating</span>
-            </a>
-          </nav>
-        </div>
+        <nav class="mt-6 space-y-1 text-sm font-medium">
+          <a href="#beranda" class="block px-3 py-2.5 rounded-xl bg-violet-600/15 text-violet-300 border border-violet-500/25">Beranda</a>
+          <a href="#upload-music" class="block px-3 py-2.5 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white transition">Upload Music & Bayar</a>
+          <a href="#obfuscator" class="block px-3 py-2.5 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white transition">Lua Obfuscator</a>
+          <a href="#katalog" class="block px-3 py-2.5 rounded-xl text-gray-300 hover:bg-white/5 hover:text-white transition">Katalog Vortexion</a>
+          <a href="https://discord.gg/vR94pUcbvH" target="_blank" rel="noopener noreferrer" class="block px-3 py-2.5 rounded-xl text-indigo-300 hover:bg-indigo-500/10 border border-indigo-500/20 transition">Discord Vortexion ↗</a>
+        </nav>
       </div>
 
-      <!-- Bottom Discord Banner -->
-      <div class="mt-6 pt-4 border-t border-white/10">
-        <a href="https://discord.com" target="_blank" class="flex items-center justify-between p-3 rounded-xl bg-gradient-to-r from-indigo-950/90 to-violet-950/80 border border-indigo-500/30 hover:border-indigo-400 transition group">
-          <div>
-            <p class="text-xs font-bold text-white group-hover:text-indigo-300 transition">Komunitas Discord</p>
-            <p class="text-[11px] text-gray-400">Ticket order & update rilis</p>
-          </div>
-          <span class="text-indigo-300 text-sm font-bold">↗</span>
-        </a>
+      <div class="mt-6 pt-4 border-t border-white/10 text-[11px] text-gray-400 space-y-1">
+        <p class="font-semibold text-gray-200">Kontak Resmi</p>
+        <p>Discord: <a href="https://discord.gg/vR94pUcbvH" target="_blank" rel="noopener noreferrer" class="text-violet-300 underline">discord.gg/vR94pUcbvH</a></p>
       </div>
     </aside>
 
-    <!-- MAIN CONTENT AREA -->
+    <!-- MAIN -->
     <div class="flex-1 flex flex-col min-w-0">
-      <!-- TOP NAVBAR -->
       <header class="sticky top-0 z-20 glass-panel border-b border-white/10 px-4 sm:px-8 py-3.5">
-        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+        <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <button onclick="toggleSidebar()" class="lg:hidden p-2.5 rounded-xl bg-obsidian-800 border border-white/10 text-gray-200 hover:text-white">
-              ☰
-            </button>
-            <div class="hidden sm:flex items-center gap-2 text-xs text-gray-400 bg-obsidian-800/80 px-3 py-1.5 rounded-full border border-white/10">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span>Studio Open • Fast Delivery</span>
-            </div>
+            <button onclick="toggleSidebar()" class="lg:hidden p-2.5 rounded-xl bg-obsidian-800 border border-white/10 text-gray-200">☰</button>
+            <span class="text-xs font-semibold text-violet-300">VORTEXION HUB</span>
           </div>
-
-          <div class="flex items-center gap-2 sm:gap-3">
-            <a href="#katalog" class="hidden md:inline-flex px-3.5 py-2 rounded-xl text-xs font-semibold text-gray-300 hover:text-white hover:bg-white/5 border border-white/10 transition">
-              Katalog
+          <div class="flex items-center gap-2">
+            <a href="https://discord.gg/vR94pUcbvH" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition">
+              Join Discord ↗
             </a>
-            <a href="#layanan" class="hidden md:inline-flex px-3.5 py-2 rounded-xl text-xs font-semibold text-gray-300 hover:text-white hover:bg-white/5 border border-white/10 transition">
-              Contact CS
-            </a>
-            <button onclick="toggleCart()" class="relative inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-violet-500/30 text-xs font-semibold text-white transition">
-              <span>🛒 Keranjang</span>
-              <span id="cartBadge" class="px-2 py-0.5 rounded-full bg-amber-500 text-obsidian-950 font-bold text-[11px]">0</span>
-            </button>
-            <button onclick="openAuthModal()" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-xs font-semibold text-white transition shadow-lg shadow-violet-600/20">
-              Masuk
+            <button onclick="toggleCart()" class="px-3.5 py-2 rounded-xl bg-obsidian-800 border border-violet-500/30 text-xs font-semibold text-white">
+              Keranjang (<span id="cartBadge">0</span>)
             </button>
           </div>
         </div>
       </header>
 
-      <!-- CONTENT BODY -->
-      <main class="flex-1 px-4 sm:px-8 py-8 max-w-7xl w-full mx-auto space-y-16">
-
-        <!-- HERO SECTION -->
-        <section id="beranda" class="relative overflow-hidden rounded-3xl glass-panel border border-white/10 p-6 sm:p-10 lg:p-12">
-          <div class="absolute -top-24 -right-24 w-96 h-96 bg-violet-600/20 rounded-full blur-3xl pointer-events-none"></div>
-          <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-          <div class="grid lg:grid-cols-12 gap-10 items-center relative z-10">
-            <!-- Left Hero Copy -->
-            <div class="lg:col-span-7 space-y-6">
-              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/30 text-violet-300 text-xs font-semibold tracking-wide">
-                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-                <span>VORTEXION OFFICIAL DIGITAL STORE</span>
-              </div>
-
-              <div class="space-y-2">
-                <p class="text-xs sm:text-sm font-bold tracking-[0.2em] text-amber-400 uppercase" data-i18n="heroSub">
-                  UNTUK KREATOR & KOMUNITAS ROBLOX
-                </p>
-                <h1 class="font-display text-3xl sm:text-5xl lg:text-[52px] font-bold text-white leading-[1.1] tracking-tight" data-i18n="heroTitle">
-                  BANGUN DUNIA VIRTUAL BERKELAS TINGGI.
-                </h1>
-              </div>
-
-              <p class="text-gray-400 text-sm sm:text-base max-w-xl leading-relaxed" data-i18n="heroDesc">
-                Dapatkan map club & hangout siap rilis, sistem Luau teroptimasi, lighting rig sinematik, hingga jasa pembuatan map custom eksklusif bersama tim Vortexion.
-              </p>
-
-              <div class="flex flex-wrap items-center gap-3 pt-1">
-                <a href="#katalog" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg shadow-violet-600/30 transition flex items-center gap-2">
-                  <span data-i18n="ctaCatalog">Jelajahi Katalog</span>
-                  <span>↗</span>
-                </a>
-                <a href="#layanan" class="px-6 py-3.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-gray-200 border border-white/10 font-semibold text-sm transition" data-i18n="ctaService">
-                  Order Custom Map
-                </a>
-                <button onclick="showInstallToast()" class="px-5 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-amber-300 border border-amber-500/25 font-semibold text-sm transition">
-                  + Shortcut Web
-                </button>
-              </div>
-
-              <!-- 3 Key Highlights -->
-              <div class="grid sm:grid-cols-3 gap-5 pt-6 border-t border-white/10">
-                <div>
-                  <h3 class="text-sm font-bold text-white">Map Siap Pakai</h3>
-                  <p class="text-xs text-gray-400 mt-1 leading-relaxed">Club, stage konser, hangout, hingga map horror dengan optimasi FPS.</p>
-                </div>
-                <div>
-                  <h3 class="text-sm font-bold text-white">Luau & Audio System</h3>
-                  <p class="text-xs text-gray-400 mt-1 leading-relaxed">Datastore, leaderboard donasi, UI modern, & custom lighting sync.</p>
-                </div>
-                <div>
-                  <h3 class="text-sm font-bold text-white">Transaksi Terverifikasi</h3>
-                  <p class="text-xs text-gray-400 mt-1 leading-relaxed">Checkout cepat via QRIS / E-Wallet & serah terima file langsung.</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Right Hero Emblem / Visual -->
-            <div class="lg:col-span-5 flex items-center justify-center">
-              <div class="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center">
-                <!-- Outer Glowing Rings -->
-                <div class="absolute inset-0 rounded-full border-2 border-dashed border-violet-500/35 orbit-1"></div>
-                <div class="absolute inset-4 rounded-full border border-amber-400/40 orbit-2"></div>
-                <div class="absolute inset-8 rounded-full bg-gradient-to-tr from-violet-600/30 via-indigo-600/20 to-amber-500/30 blur-xl"></div>
-                
-                <!-- Core Emblem -->
-                <div class="relative w-48 h-48 sm:w-52 sm:h-52 rounded-3xl rotate-6 bg-gradient-to-br from-obsidian-800 via-obsidian-900 to-obsidian-950 border border-violet-400/40 shadow-2xl flex flex-col items-center justify-center p-6 text-center">
-                  <div class="-rotate-6">
-                    <span class="font-display text-5xl sm:text-6xl font-bold bg-gradient-to-r from-white via-violet-200 to-amber-400 bg-clip-text text-transparent">
-                      VX
-                    </span>
-                    <p class="text-[11px] font-bold tracking-[0.25em] text-violet-300 uppercase mt-2">VORTEXION</p>
-                    <div class="mt-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] text-emerald-300 font-semibold">
-                      <span>●</span> 100% Original Assets
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- CATALOG SECTION -->
-        <section id="katalog" class="space-y-6">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <p class="text-xs font-bold tracking-[0.2em] text-violet-400 uppercase">Digital Marketplace</p>
-              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Katalog Produk Pilihan</h2>
-            </div>
-
-            <!-- Search Box -->
-            <div class="w-full md:w-72">
-              <input 
-                type="text" 
-                id="searchInput" 
-                oninput="renderProducts()" 
-                placeholder="Cari map, script, audio..." 
-                class="w-full px-4 py-2.5 rounded-xl bg-obsidian-800 border border-white/10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-violet-500 transition"
-              />
-            </div>
-          </div>
-
-          <!-- Category Filter Tabs -->
-          <div class="flex flex-wrap gap-2" id="categoryTabs">
-            <button onclick="filterCategory('all')" data-cat="all" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold bg-violet-600 text-white transition">Semua Produk</button>
-            <button onclick="filterCategory('map')" data-cat="map" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold bg-obsidian-800 text-gray-300 hover:text-white border border-white/10 transition">Map Premium</button>
-            <button onclick="filterCategory('script')" data-cat="script" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold bg-obsidian-800 text-gray-300 hover:text-white border border-white/10 transition">Luau Script & UI</button>
-            <button onclick="filterCategory('audio')" data-cat="audio" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold bg-obsidian-800 text-gray-300 hover:text-white border border-white/10 transition">Audio & Lighting</button>
-            <button onclick="filterCategory('topup')" data-cat="topup" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold bg-obsidian-800 text-gray-300 hover:text-white border border-white/10 transition">Top Up & Limited</button>
-          </div>
-
-          <!-- Products Grid -->
-          <div id="productGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- Rendered by JS -->
-          </div>
-        </section>
-
-        <!-- STUDIO SERVICES SECTION -->
-        <section id="layanan" class="rounded-3xl glass-panel border border-white/10 p-6 sm:p-10">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-white/10">
-            <div>
-              <p class="text-xs font-bold tracking-[0.2em] text-amber-400 uppercase">Custom Commission</p>
-              <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Layanan Jasa Studio</h2>
-              <p class="text-sm text-gray-400 mt-1">Butuh map eksklusif sesuai konsep event atau komunitasmu? Tim kami siap kerjakan dari nol.</p>
-            </div>
-            <a href="https://discord.com" target="_blank" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian-950 font-bold text-xs tracking-wide transition self-start md:self-auto">
-              Konsultasi Gratis via Discord ↗
+      <main class="flex-1 px-4 sm:px-8 py-8 max-w-6xl w-full mx-auto space-y-12">
+        <!-- HERO -->
+        <section id="beranda" class="rounded-3xl glass-panel border border-white/10 p-6 sm:p-10 space-y-5">
+          <span class="inline-flex px-3 py-1 rounded-full bg-violet-500/15 border border-violet-500/30 text-violet-300 text-xs font-semibold">
+            VORTEXION OFFICIAL • DISCORD SUPPORT
+          </span>
+          <h1 class="font-display text-3xl sm:text-5xl font-bold text-white leading-tight">
+            VORTEXION STORE, AUDIO UPLOAD & OBFUSCATOR.
+          </h1>
+          <p class="text-sm sm:text-base text-gray-400 max-w-2xl">
+            Semua order, tiket, dan bantuan langsung ke server Discord resmi Vortexion. Kuota harian dihitung otomatis per tanggal (client-side); VIP aktif selamanya setelah konfirmasi pembayaran.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#upload-music" class="px-5 py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold transition">Upload Music</a>
+            <a href="#obfuscator" class="px-5 py-3 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-white/10 text-white text-xs font-bold transition">Lua Obfuscator</a>
+            <a href="https://discord.gg/vR94pUcbvH" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian-950 text-xs font-extrabold transition">
+              Server Discord Vortexion ↗
             </a>
           </div>
-
-          <div class="grid md:grid-cols-3 gap-6 pt-8">
-            <div class="p-6 rounded-2xl bg-obsidian-800/70 border border-white/10 flex flex-col justify-between">
-              <div>
-                <span class="px-2.5 py-1 rounded-md bg-violet-500/20 text-violet-300 text-[11px] font-bold">PAKET STARTER</span>
-                <h3 class="font-display text-xl font-bold text-white mt-3">Custom Stage & Lighting</h3>
-                <p class="text-xs text-gray-400 mt-2 leading-relaxed">Pembuatan panggung konser, efek beam/laser sync, dan tata cahaya atmosferik untuk event Roblox.</p>
-                <ul class="mt-4 space-y-2 text-xs text-gray-300">
-                  <li>✓ Desain stage & dekorasi modern</li>
-                  <li>✓ Kontrol panel lighting untuk DJ/Admin</li>
-                  <li>✓ Optimasi part agar anti-lag</li>
-                </ul>
-              </div>
-              <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
-                <div>
-                  <span class="text-[11px] text-gray-400 block">Mulai dari</span>
-                  <span class="font-display font-bold text-lg text-white">Rp 150.000</span>
-                </div>
-                <button onclick="addCustomService('Jasa Custom Stage & Lighting', 150000)" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold transition">
-                  Pilih Paket
-                </button>
-              </div>
-            </div>
-
-            <div class="p-6 rounded-2xl bg-gradient-to-b from-violet-950/50 to-obsidian-800/90 border border-violet-500/40 flex flex-col justify-between relative">
-              <span class="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-amber-500 text-obsidian-950 text-[10px] font-extrabold uppercase">Paling Laris</span>
-              <div>
-                <span class="px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-300 text-[11px] font-bold">PAKET FULL MAP</span>
-                <h3 class="font-display text-xl font-bold text-white mt-3">Full Club / Hangout World</h3>
-                <p class="text-xs text-gray-400 mt-2 leading-relaxed">Map lengkap siap rilis dengan sistem musik, VIP area, leaderboard donasi, dan UI modern.</p>
-                <ul class="mt-4 space-y-2 text-xs text-gray-300">
-                  <li>✓ Full map indoor/outdoor + VIP lounge</li>
-                  <li>✓ Sistem Music Request & Saweria/Donasi</li>
-                  <li>✓ Custom UI Menu, Nametag & Emote</li>
-                </ul>
-              </div>
-              <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
-                <div>
-                  <span class="text-[11px] text-gray-400 block">Mulai dari</span>
-                  <span class="font-display font-bold text-lg text-amber-400">Rp 450.000</span>
-                </div>
-                <button onclick="addCustomService('Paket Full Club / Hangout World', 450000)" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian-950 text-xs font-bold transition">
-                  Pilih Paket
-                </button>
-              </div>
-            </div>
-
-            <div class="p-6 rounded-2xl bg-obsidian-800/70 border border-white/10 flex flex-col justify-between">
-              <div>
-                <span class="px-2.5 py-1 rounded-md bg-cyan-500/20 text-cyan-300 text-[11px] font-bold">SCRIPTING & SYSTEM</span>
-                <h3 class="font-display text-xl font-bold text-white mt-3">Custom Luau System</h3>
-                <p class="text-xs text-gray-400 mt-2 leading-relaxed">Pembuatan fitur khusus menggunakan Luau: Datastore, sistem antrean, cutscene, hingga integrasi webhook.</p>
-                <ul class="mt-4 space-y-2 text-xs text-gray-300">
-                  <li>✓ Kode bersih, modular & aman dari exploit</li>
-                  <li>✓ Integrasi Discord Webhook / Leaderboard</li>
-                  <li>✓ Garansi perbaikan bug 14 hari</li>
-                </ul>
-              </div>
-              <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
-                <div>
-                  <span class="text-[11px] text-gray-400 block">Mulai dari</span>
-                  <span class="font-display font-bold text-lg text-white">Rp 100.000</span>
-                </div>
-                <button onclick="addCustomService('Jasa Custom Luau System', 100000)" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold transition">
-                  Pilih Paket
-                </button>
-              </div>
-            </div>
-          </div>
         </section>
 
-        <!-- SHOWCASE & TESTIMONIALS -->
-        <section id="showcase" class="grid lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-6 rounded-3xl glass-panel border border-white/10 p-6 sm:p-8 space-y-4">
-            <p class="text-xs font-bold tracking-[0.2em] text-cyan-400 uppercase">Live Progress & Showcase</p>
-            <h3 class="font-display text-2xl font-bold text-white">Proyek Aktif Studio</h3>
-            <div class="space-y-4 pt-2">
-              <div class="p-4 rounded-2xl bg-obsidian-800/80 border border-white/5">
-                <div class="flex justify-between text-xs font-semibold mb-1.5">
-                  <span class="text-white">Vortexion Club — Season Update</span>
-                  <span class="text-emerald-400">100% Released</span>
-                </div>
-                <div class="w-full h-2 rounded-full bg-obsidian-950 overflow-hidden">
-                  <div class="w-full h-full bg-gradient-to-r from-violet-500 to-emerald-400"></div>
-                </div>
-              </div>
-              <div class="p-4 rounded-2xl bg-obsidian-800/80 border border-white/5">
-                <div class="flex justify-between text-xs font-semibold mb-1.5">
-                  <span class="text-white">Lost In The Beat — Audio & Stage Pack</span>
-                  <span class="text-amber-400">85% Testing</span>
-                </div>
-                <div class="w-full h-2 rounded-full bg-obsidian-950 overflow-hidden">
-                  <div class="w-[85%] h-full bg-gradient-to-r from-violet-500 to-amber-400"></div>
-                </div>
-              </div>
+        <!-- UPLOAD MUSIC & BAYAR -->
+        <section id="upload-music" class="rounded-3xl glass-panel border border-white/10 p-6 sm:p-8 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold tracking-widest text-violet-400 uppercase">Audio Queue & Payment</p>
+              <h2 class="font-display text-2xl font-bold text-white">Upload Music & Bayar</h2>
             </div>
+            <span id="musicQuotaPill" class="px-3 py-1.5 rounded-xl bg-obsidian-800 border border-white/10 text-xs font-semibold text-amber-300"></span>
           </div>
 
-          <div id="testimoni" class="lg:col-span-6 rounded-3xl glass-panel border border-white/10 p-6 sm:p-8 space-y-4">
-            <p class="text-xs font-bold tracking-[0.2em] text-emerald-400 uppercase">Client Reviews</p>
-            <h3 class="font-display text-2xl font-bold text-white">Apa Kata Kreator?</h3>
-            <div class="space-y-3 pt-2">
-              <div class="p-4 rounded-2xl bg-obsidian-800/80 border border-white/5">
-                <div class="flex items-center justify-between">
-                  <span class="text-sm font-bold text-white">@RakaDev_ID</span>
-                  <span class="text-amber-400 text-xs">★★★★★</span>
-                </div>
-                <p class="text-xs text-gray-400 mt-1.5 leading-relaxed">"Map club-nya rapi banget, FPS aman meski player rame dan lighting-nya bisa di-sync sama musik. Worth it!"</p>
-              </div>
-              <div class="p-4 rounded-2xl bg-obsidian-800/80 border border-white/5">
-                <div class="flex items-center justify-between">
-                  <span class="text-sm font-bold text-white">@NadiaHangout</span>
-                  <span class="text-amber-400 text-xs">★★★★★</span>
-                </div>
-                <p class="text-xs text-gray-400 mt-1.5 leading-relaxed">"Order sistem leaderboard donasi & UI menu pengerjaannya cepat, dibantu pasang sampai jalan di game."</p>
-              </div>
-            </div>
-          </div>
+          <form onsubmit="handleMusicUpload(event)" class="grid md:grid-cols-3 gap-4">
+            <input type="text" id="musicTitle" required placeholder="Judul lagu / track" class="px-4 py-3 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:outline-none focus:border-violet-500" />
+            <input type="file" id="musicFile" accept="audio/*" required class="px-3 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-xs text-gray-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-violet-600 file:text-white file:font-semibold" />
+            <button type="submit" class="px-5 py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold transition">
+              Submit & Buat Invoice Order
+            </button>
+          </form>
+
+          <div id="musicHistory" class="space-y-2 text-xs"></div>
         </section>
 
+        <!-- OBFUSCATOR -->
+        <section id="obfuscator" class="rounded-3xl glass-panel border border-white/10 p-6 sm:p-8 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold tracking-widest text-amber-400 uppercase">Script Protection</p>
+              <h2 class="font-display text-2xl font-bold text-white">Lua Obfuscator</h2>
+            </div>
+            <span id="obfQuotaPill" class="px-3 py-1.5 rounded-xl bg-obsidian-800 border border-white/10 text-xs font-semibold text-amber-300"></span>
+          </div>
+
+          <textarea id="luaInput" rows="5" placeholder="-- Tempel kode Luau/Lua di sini..." class="w-full p-4 rounded-2xl bg-obsidian-950 border border-white/10 font-mono text-xs text-gray-200 focus:outline-none focus:border-violet-500"></textarea>
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="runObfuscate()" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian-950 text-xs font-extrabold transition">
+              Obfuscate Script
+            </button>
+            <button onclick="copyObfOutput()" class="px-4 py-3 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-white/10 text-xs font-semibold text-white transition">
+              Salin Hasil
+            </button>
+          </div>
+          <textarea id="luaOutput" rows="4" readonly placeholder="Hasil encode/obfuscate muncul di sini..." class="w-full p-4 rounded-2xl bg-obsidian-950/70 border border-white/10 font-mono text-xs text-emerald-300"></textarea>
+        </section>
+
+        <!-- KATALOG VORTEXION -->
+        <section id="katalog" class="space-y-5">
+          <div>
+            <p class="text-xs font-bold tracking-widest text-violet-400 uppercase">Official Packages</p>
+            <h2 class="font-display text-2xl font-bold text-white">Paket & VIP Vortexion</h2>
+          </div>
+          <div id="productGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </section>
       </main>
 
-      <!-- FOOTER -->
-      <footer class="border-t border-white/10 py-6 px-4 sm:px-8 text-center sm:text-left">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
-          <p>© 2026 <span class="text-gray-300 font-semibold">VORTEXION STUDIO</span> (`vortexion.biz.id`). All rights reserved.</p>
-          <p>Not affiliated with Roblox Corporation. Independent Digital Creator Store.</p>
+      <footer class="border-t border-white/10 py-6 px-4 sm:px-8 text-xs text-gray-500">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between gap-2">
+          <span>© 2026 VORTEXION • vortexion.biz.id</span>
+          <a href="https://discord.gg/vR94pUcbvH" target="_blank" rel="noopener noreferrer" class="text-indigo-300 hover:underline">discord.gg/vR94pUcbvH</a>
         </div>
       </footer>
     </div>
   </div>
 
-  <!-- SLIDE-OVER CART DRAWER -->
+  <!-- CART DRAWER -->
   <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
     <div onclick="toggleCart()" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
-    <div class="absolute right-0 top-0 h-full w-full max-w-md bg-obsidian-900 border-l border-white/10 p-6 flex flex-col justify-between shadow-2xl">
+    <div class="absolute right-0 top-0 h-full w-full max-w-md bg-obsidian-900 border-l border-white/10 p-6 flex flex-col justify-between">
       <div>
         <div class="flex items-center justify-between pb-4 border-b border-white/10">
-          <h3 class="font-display text-lg font-bold text-white">Keranjang Belanja</h3>
-          <button onclick="toggleCart()" class="text-gray-400 hover:text-white p-1">✕</button>
+          <h3 class="font-display text-lg font-bold text-white">Keranjang & Pembayaran</h3>
+          <button onclick="toggleCart()" class="text-gray-400 hover:text-white">✕</button>
         </div>
-
-        <div id="cartItemsContainer" class="mt-4 space-y-3 max-h-[55vh] overflow-y-auto pr-1">
-          <!-- Cart items injected here -->
-        </div>
+        <div id="cartItems" class="mt-4 space-y-2.5 max-h-[55vh] overflow-y-auto"></div>
       </div>
-
-      <div class="pt-4 border-t border-white/10 space-y-4">
-        <div class="space-y-2">
-          <label class="text-xs text-gray-400 block">Username Discord / WhatsApp Kamu:</label>
-          <input type="text" id="buyerContact" placeholder="Contoh: ikhsan#1234 atau 0812xxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-xs text-white focus:outline-none focus:border-violet-500" />
+      <div class="pt-4 border-t border-white/10 space-y-3">
+        <input type="text" id="buyerDc" placeholder="Username Discord kamu (wajib untuk verifikasi)" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-xs text-white" />
+        <div class="flex justify-between text-xs">
+          <span class="text-gray-400">Total</span>
+          <span id="cartTotal" class="font-display text-lg font-bold text-amber-400">Rp 0</span>
         </div>
-        <div class="flex items-center justify-between">
-          <span class="text-xs text-gray-400">Total Pembayaran</span>
-          <span id="cartTotal" class="font-display text-xl font-bold text-amber-400">Rp 0</span>
-        </div>
-        <button onclick="checkoutOrder()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-bold text-xs tracking-wide transition shadow-lg shadow-violet-600/25">
-          Checkout & Salin Format Order
+        <button onclick="checkoutDiscord()" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition">
+          Salin Order & Buka Discord Vortexion
         </button>
       </div>
     </div>
   </div>
 
-  <!-- PRODUCT DETAIL MODAL -->
-  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
-    <div onclick="closeProductModal()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
-    <div class="relative w-full max-w-lg rounded-3xl bg-obsidian-900 border border-white/15 p-6 sm:p-8 shadow-2xl z-10 space-y-5">
-      <div class="flex items-start justify-between gap-4">
-        <div>
-          <span id="modalBadge" class="px-2.5 py-1 rounded-md bg-violet-500/20 text-violet-300 text-[11px] font-bold uppercase">Kategori</span>
-          <h3 id="modalTitle" class="font-display text-2xl font-bold text-white mt-2">Nama Produk</h3>
-        </div>
-        <button onclick="closeProductModal()" class="text-gray-400 hover:text-white p-1">✕</button>
-      </div>
-      <p id="modalDesc" class="text-sm text-gray-300 leading-relaxed"></p>
-      <div class="p-4 rounded-2xl bg-obsidian-950 border border-white/10 space-y-2">
-        <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Spesifikasi & Kelengkapan:</p>
-        <ul id="modalSpecs" class="text-xs text-gray-300 space-y-1.5"></ul>
-      </div>
-      <div class="flex items-center justify-between pt-2">
-        <div>
-          <span class="text-xs text-gray-400 block">Harga Lisensi</span>
-          <span id="modalPrice" class="font-display text-2xl font-bold text-amber-400">Rp 0</span>
-        </div>
-        <button id="modalAddBtn" class="px-6 py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold transition">
-          + Tambah ke Keranjang
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- AUTH MODAL -->
-  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
-    <div onclick="closeAuthModal()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
-    <div class="relative w-full max-w-sm rounded-3xl bg-obsidian-900 border border-white/15 p-6 shadow-2xl z-10 space-y-4">
+  <!-- VIP MODAL -->
+  <div id="vipModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeVipModal()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-md rounded-3xl bg-obsidian-900 border border-white/15 p-6 z-10 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="font-display text-xl font-bold text-white">Masuk ke Vortexion</h3>
-        <button onclick="closeAuthModal()" class="text-gray-400 hover:text-white">✕</button>
+        <h3 class="font-display text-xl font-bold text-white">VIP Selamanya Vortexion</h3>
+        <button onclick="closeVipModal()" class="text-gray-400 hover:text-white">✕</button>
       </div>
-      <p class="text-xs text-gray-400">Simpan profil pembeli agar checkout berikutnya lebih cepat.</p>
-      <input type="text" id="loginUsername" placeholder="Nama / Username Roblox" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 text-sm text-white focus:outline-none focus:border-violet-500" />
-      <button onclick="saveProfile()" class="w-full py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold transition">
-        Simpan & Lanjutkan
-      </button>
+      <p class="text-xs text-gray-300 leading-relaxed">
+        Dapatkan <strong>Unlimited Upload Music</strong> dan <strong>Unlimited Lua Obfuscator</strong> selamanya. Masukkan ke keranjang, bayar via tiket di <a href="https://discord.gg/vR94pUcbvH" target="_blank" rel="noopener noreferrer" class="text-indigo-300 underline">discord.gg/vR94pUcbvH</a>, lalu masukkan kode aktivasi VIP dari admin jika sudah dikonfirmasi.
+      </p>
+      <div class="flex gap-2">
+        <button onclick="addProduct('vip-lifetime'); closeVipModal(); toggleCart();" class="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian-950 text-xs font-extrabold">
+          Tambah VIP ke Keranjang
+        </button>
+      </div>
+      <div class="pt-3 border-t border-white/10 flex gap-2">
+        <input type="text" id="vipCodeInput" placeholder="Kode aktivasi VIP (opsional)" class="flex-1 px-3 py-2 rounded-xl bg-obsidian-950 border border-white/10 text-xs text-white" />
+        <button onclick="activateVipCode()" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold">Aktifkan</button>
+      </div>
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-obsidian-800 border border-violet-500/40 text-xs font-semibold text-white shadow-2xl"></div>
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-obsidian-800 border border-violet-500/40 text-xs font-semibold text-white shadow-xl"></div>
 
   <script>
+    const DISCORD_INVITE = 'https://discord.gg/vR94pUcbvH';
+    const MUSIC_DAILY_LIMIT = 3;
+    const OBF_DAILY_LIMIT = 1;
     const products = [
-      {
-        id: 1,
-        name: "Vortexion Club & VIP Lounge Map",
-        category: "map",
-        badge: "MAP PREMIUM",
-        price: 185000,
-        tag: "Best Seller",
-        desc: "Map club malam modern lengkap dengan panggung DJ, area VIP, pencahayaan beam/laser responsif, dan optimasi performa tinggi.",
-        specs: ["File format .rbxl siap publish", "Dilengkapi sistem lighting controller", "Area foto, bar, dan VIP balcony"]
-      },
-      {
-        id: 2,
-        name: "Gunung Tersesat — Horror Exploration",
-        category: "map",
-        badge: "HORROR MAP",
-        price: 220000,
-        tag: "Exclusive",
-        desc: "Map horor pendakian malam dengan atmosfer kabut realistis, sistem senter, jump-scare trigger, dan checkpoint.",
-        specs: ["Sistem checkpoint & datastore progres", "Efek suara ambient 3D spasial", "Desain jalur hutan & pos pendakian detail"]
-      },
-      {
-        id: 3,
-        name: "Saweria & Donation Leaderboard System",
-        category: "script",
-        badge: "LUAU SCRIPT",
-        price: 95000,
-        tag: "Ready Script",
-        desc: "Integrasi donasi langsung ke papan peringkat global di dalam game Roblox lengkap dengan efek notifikasi layar.",
-        specs: ["Auto-update Global Top Donator", "Efek efek partikel & pengumuman server", "Panduan instalasi lengkap step-by-step"]
-      },
-      {
-        id: 4,
-        name: "Cinematic Camera & Music Sync Rig",
-        category: "audio",
-        badge: "AUDIO & FX",
-        price: 75000,
-        tag: "Creator Tool",
-        desc: "Paket kontrol kamera sinematik dan lampu panggung yang otomatis mengikuti ketukan bass audio di dalam game.",
-        specs: ["Preset gerakan kamera smooth", "Kompatibel dengan semua Sound ID", "Ringan & mudah dikustomisasi"]
-      },
-      {
-        id: 5,
-        name: "Modern Glassmorphism UI Kit (Roblox)",
-        category: "script",
-        badge: "UI SYSTEM",
-        price: 65000,
-        tag: "Clean UI",
-        desc: "Paket antarmuka menu utama, shop, inventory, dan pengaturan dengan animasi tween halus untuk game Roblox modern.",
-        specs: ["Skala otomatis untuk PC, HP & Tablet", "Sudah termasuk script animasi buka/tutup", "Ikon vektor resolusi tinggi"]
-      },
-      {
-        id: 6,
-        name: "800 Robux — Fast Via Gamepass / Group",
-        category: "topup",
-        badge: "TOP UP ROBUX",
-        price: 115000,
-        tag: "Instant Process",
-        desc: "Top up Robux legal dan aman untuk kebutuhan upload audio, iklan game, atau belanja avatar kreator.",
-        specs: ["Proses cepat & transparan", "Bisa bayar via QRIS / DANA / Bank", "Garansi aman 100%"]
-      }
+      { id: 'vip-lifetime', name: 'VIP Selamanya (Unlimited Music + Obfuscator)', price: 75000, badge: 'VIP LIFETIME', desc: 'Akses upload musik tanpa batas dan obfuscator tanpa batas selamanya.' },
+      { id: 'music-pack', name: 'Paket Upload Audio & Sync Queue (10 Track)', price: 35000, badge: 'AUDIO', desc: 'Antrean prioritas upload & konversi audio untuk kebutuhan event Vortexion.' },
+      { id: 'lua-bundle', name: 'Luau Utility & Leaderboard Bundle', price: 65000, badge: 'SCRIPT', desc: 'Kumpulan modul Luau siap pakai untuk proyek komunitas.' }
     ];
 
-    let currentCategory = 'all';
     let cart = [];
 
-    function formatRupiah(num) {
-      return 'Rp ' + num.toLocaleString('id-ID');
+    function todayKey() {
+      return new Date().toISOString().slice(0, 10);
     }
 
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.remove('hidden');
-      setTimeout(() => toast.classList.add('hidden'), 3000);
+    function getState() {
+      const def = { date: todayKey(), musicUsed: 0, obfUsed: 0, vip: false, uploads: [] };
+      try {
+        const raw = JSON.parse(localStorage.getItem('vx_state') || 'null');
+        if (!raw) return def;
+        if (raw.date !== todayKey()) {
+          return { ...def, vip: Boolean(raw.vip), uploads: raw.uploads || [] };
+        }
+        return { ...def, ...raw };
+      } catch {
+        return def;
+      }
+    }
+
+    function saveState(st) {
+      localStorage.setItem('vx_state', JSON.stringify(st));
+      refreshQuotaUI();
+    }
+
+    function fmtRp(n) {
+      return 'Rp ' + n.toLocaleString('id-ID');
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    function refreshQuotaUI() {
+      const st = getState();
+      const musicLeft = st.vip ? 'Unlimited' : `${Math.max(0, MUSIC_DAILY_LIMIT - st.musicUsed)}/${MUSIC_DAILY_LIMIT}`;
+      const obfLeft = st.vip ? 'Unlimited' : `${Math.max(0, OBF_DAILY_LIMIT - st.obfUsed)}/${OBF_DAILY_LIMIT}`;
+
+      document.getElementById('tierLabel').textContent = st.vip ? 'Status: VIP Selamanya' : 'Status: Free Tier';
+      document.getElementById('tierBadge').textContent = st.vip ? 'VIP' : 'FREE';
+      document.getElementById('tierBadge').className = st.vip
+        ? 'px-2 py-0.5 rounded-md bg-amber-500 text-obsidian-950 text-[10px] font-extrabold'
+        : 'px-2 py-0.5 rounded-md bg-white/10 text-gray-300 text-[10px] font-bold';
+      document.getElementById('quotaSummary').textContent = `Music: ${musicLeft} • Obf: ${obfLeft}`;
+      document.getElementById('musicQuotaPill').textContent = st.vip ? 'VIP: Unlimited Upload/Hari' : `Jatah hari ini: ${musicLeft} upload`;
+      document.getElementById('obfQuotaPill').textContent = st.vip ? 'VIP: Unlimited Obfuscate/Hari' : `Jatah hari ini: ${obfLeft} obfuscate`;
+
+      const hist = document.getElementById('musicHistory');
+      hist.innerHTML = st.uploads.slice(-5).reverse().map(u =>
+        `<div class="p-3 rounded-xl bg-obsidian-800/80 border border-white/10 flex justify-between">
+          <span class="text-white font-semibold">${u.title} (${u.fileName})</span>
+          <span class="text-amber-300">${u.date}</span>
+        </div>`
+      ).join('');
+    }
+
+    function handleMusicUpload(e) {
+      e.preventDefault();
+      const st = getState();
+      if (!st.vip && st.musicUsed >= MUSIC_DAILY_LIMIT) {
+        toast('Jatah 3 upload musik/hari sudah habis. Upgrade VIP untuk unlimited!');
+        openVipModal();
+        return;
+      }
+      const title = document.getElementById('musicTitle').value.trim();
+      const file = document.getElementById('musicFile').files[0];
+      if (!title || !file) return;
+
+      if (!st.vip) st.musicUsed += 1;
+      st.uploads.push({ title, fileName: file.name, date: todayKey() });
+      saveState(st);
+
+      const note = `UPLOAD MUSIC VORTEXION\nJudul: ${title}\nFile: ${file.name}\nTier: ${st.vip ? 'VIP Unlimited' : `Free (${st.musicUsed}/${MUSIC_DAILY_LIMIT})`}`;
+      navigator.clipboard?.writeText(note);
+      toast('Tercatat & detail disalin. Kirim ke tiket Discord Vortexion.');
+      e.target.reset();
+    }
+
+    function runObfuscate() {
+      const st = getState();
+      if (!st.vip && st.obfUsed >= OBF_DAILY_LIMIT) {
+        toast('Jatah 1 obfuscate/hari sudah habis. Upgrade VIP untuk unlimited!');
+        openVipModal();
+        return;
+      }
+      const src = document.getElementById('luaInput').value.trim();
+      if (!src) {
+        toast('Masukkan kode Lua terlebih dahulu.');
+        return;
+      }
+      const bytes = Array.from(new TextEncoder().encode(src)).map(b => '\\' + b);
+      const out = `return (function()\n  local _vx = load or loadstring\n  return _vx("${bytes.join('')}")()\nend)()`;
+      document.getElementById('luaOutput').value = out;
+
+      if (!st.vip) st.obfUsed += 1;
+      saveState(st);
+      toast('Obfuscate selesai.');
+    }
+
+    function copyObfOutput() {
+      const val = document.getElementById('luaOutput').value;
+      if (!val) return;
+      navigator.clipboard?.writeText(val);
+      toast('Hasil obfuscate disalin.');
     }
 
     function renderProducts() {
-      const grid = document.getElementById('productGrid');
-      const query = document.getElementById('searchInput').value.toLowerCase();
-
-      const filtered = products.filter(p => {
-        const matchCat = currentCategory === 'all' || p.category === currentCategory;
-        const matchSearch = p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query);
-        return matchCat && matchSearch;
-      });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-12 text-gray-500 text-sm">Produk tidak ditemukan. Coba kata kunci lain.</div>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(p => `
+      document.getElementById('productGrid').innerHTML = products.map(p => `
         <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-md bg-violet-500/15 border border-violet-500/25 text-violet-300 text-[10px] font-bold tracking-wider">${p.badge}</span>
-              <span class="text-[11px] font-semibold text-amber-400">${p.tag}</span>
-            </div>
-            <h3 class="font-display text-lg font-bold text-white mt-3 leading-snug">${p.name}</h3>
-            <p class="text-xs text-gray-400 mt-2 line-clamp-2 leading-relaxed">${p.desc}</p>
+            <span class="px-2.5 py-1 rounded-md bg-violet-500/15 border border-violet-500/25 text-violet-300 text-[10px] font-bold">${p.badge}</span>
+            <h3 class="font-display text-lg font-bold text-white mt-3">${p.name}</h3>
+            <p class="text-xs text-gray-400 mt-2">${p.desc}</p>
           </div>
-
-          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-2">
-            <div>
-              <span class="text-[10px] text-gray-500 uppercase block">Harga</span>
-              <span class="font-display font-bold text-base text-white">${formatRupiah(p.price)}</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <button onclick="openProductModal(${p.id})" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 text-xs font-semibold transition">
-                Detail
-              </button>
-              <button onclick="addToCart(${p.id})" class="px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold transition">
-                + Beli
-              </button>
-            </div>
+          <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+            <span class="font-display font-bold text-amber-400">${fmtRp(p.price)}</span>
+            <button onclick="addProduct('${p.id}')" class="px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold">+ Keranjang</button>
           </div>
         </div>
       `).join('');
     }
 
-    function filterCategory(cat) {
-      currentCategory = cat;
-      document.querySelectorAll('.cat-btn').forEach(btn => {
-        if (btn.dataset.cat === cat) {
-          btn.className = 'cat-btn px-4 py-2 rounded-xl text-xs font-semibold bg-violet-600 text-white transition';
-        } else {
-          btn.className = 'cat-btn px-4 py-2 rounded-xl text-xs font-semibold bg-obsidian-800 text-gray-300 hover:text-white border border-white/10 transition';
-        }
-      });
-      renderProducts();
-    }
-
-    function addToCart(id) {
-      const item = products.find(p => p.id === id);
-      if (!item) return;
-      const existing = cart.find(c => c.id === id);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ ...item, qty: 1 });
-      }
-      updateCartUI();
-      showToast(`"${item.name}" masuk keranjang`);
-    }
-
-    function addCustomService(name, price) {
-      const customId = Date.now();
-      cart.push({ id: customId, name, price, qty: 1 });
-      updateCartUI();
-      toggleCart();
-    }
-
-    function removeFromCart(id) {
-      cart = cart.filter(c => c.id !== id);
-      updateCartUI();
-    }
-
-    function updateCartUI() {
-      const badge = document.getElementById('cartBadge');
-      const container = document.getElementById('cartItemsContainer');
-      const totalEl = document.getElementById('cartTotal');
-
-      const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
-      const totalPrice = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
-
-      badge.textContent = totalQty;
-      totalEl.textContent = formatRupiah(totalPrice);
-
-      if (cart.length === 0) {
-        container.innerHTML = `<p class="text-xs text-gray-500 text-center py-10">Keranjang masih kosong.</p>`;
-        return;
-      }
-
-      container.innerHTML = cart.map(item => `
-        <div class="p-3.5 rounded-xl bg-obsidian-800 border border-white/10 flex items-center justify-between gap-3">
-          <div>
-            <p class="text-xs font-bold text-white">${item.name}</p>
-            <p class="text-[11px] text-amber-400 mt-0.5">${formatRupiah(item.price)} × ${item.qty}</p>
-          </div>
-          <button onclick="removeFromCart(${item.id})" class="text-xs text-red-400 hover:text-red-300 px-2 py-1">Hapus</button>
-        </div>
-      `).join('');
-    }
-
-    function checkoutOrder() {
-      if (cart.length === 0) {
-        showToast('Keranjang masih kosong!');
-        return;
-      }
-      const contact = document.getElementById('buyerContact').value.trim() || 'Belum diisi';
-      const totalPrice = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
-      const listText = cart.map((item, i) => `${i + 1}. ${item.name} (${item.qty}x) - ${formatRupiah(item.price * item.qty)}`).join('\n');
-
-      const summary = `HALO VORTEXION STUDIO, SAYA INGIN ORDER:\n\n${listText}\n\nTotal: ${formatRupiah(totalPrice)}\nKontak Pembeli: ${contact}`;
-
-      navigator.clipboard?.writeText(summary);
-      alert("Format pesanan berhasil disalin ke clipboard!\n\nSilakan paste di Ticket Discord atau WhatsApp Admin Vortexion untuk pembayaran QRIS/DANA:\n\n" + summary);
-    }
-
-    function openProductModal(id) {
-      const p = products.find(item => item.id === id);
+    function addProduct(id) {
+      const p = products.find(x => x.id === id);
       if (!p) return;
-      document.getElementById('modalBadge').textContent = p.badge;
-      document.getElementById('modalTitle').textContent = p.name;
-      document.getElementById('modalDesc').textContent = p.desc;
-      document.getElementById('modalPrice').textContent = formatRupiah(p.price);
-      document.getElementById('modalSpecs').innerHTML = p.specs.map(s => `<li>• ${s}</li>`).join('');
-      document.getElementById('modalAddBtn').onclick = () => {
-        addToCart(p.id);
-        closeProductModal();
-      };
-      const modal = document.getElementById('productModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      const found = cart.find(x => x.id === id);
+      if (found) found.qty += 1;
+      else cart.push({ ...p, qty: 1 });
+      renderCart();
+      toast(`${p.name} ditambahkan.`);
     }
 
-    function closeProductModal() {
-      const modal = document.getElementById('productModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+    function renderCart() {
+      document.getElementById('cartBadge').textContent = cart.reduce((a, b) => a + b.qty, 0);
+      const total = cart.reduce((a, b) => a + b.price * b.qty, 0);
+      document.getElementById('cartTotal').textContent = fmtRp(total);
+      document.getElementById('cartItems').innerHTML = cart.length
+        ? cart.map((item, idx) => `
+          <div class="p-3 rounded-xl bg-obsidian-800 border border-white/10 flex justify-between items-center text-xs">
+            <div>
+              <p class="font-bold text-white">${item.name}</p>
+              <p class="text-amber-300">${fmtRp(item.price)} × ${item.qty}</p>
+            </div>
+            <button onclick="cart.splice(${idx},1); renderCart();" class="text-red-400">Hapus</button>
+          </div>
+        `).join('')
+        : '<p class="text-xs text-gray-500 text-center py-8">Keranjang kosong.</p>';
     }
 
-    function toggleCart() {
-      document.getElementById('cartDrawer').classList.toggle('hidden');
+    function checkoutDiscord() {
+      if (!cart.length) return toast('Keranjang masih kosong.');
+      const dc = document.getElementById('buyerDc').value.trim() || 'Belum diisi';
+      const total = cart.reduce((a, b) => a + b.price * b.qty, 0);
+      const lines = cart.map((i, n) => `${n + 1}. ${i.name} (${i.qty}x) - ${fmtRp(i.price * i.qty)}`).join('\n');
+      const text = `ORDER VORTEXION\nDiscord: ${dc}\n${lines}\nTotal: ${fmtRp(total)}`;
+      navigator.clipboard?.writeText(text);
+      window.open(DISCORD_INVITE, '_blank', 'noopener,noreferrer');
+      toast('Format order disalin. Silakan paste di Discord Vortexion.');
     }
 
-    function toggleSidebar() {
-      const sb = document.getElementById('sidebar');
-      const ov = document.getElementById('sidebarOverlay');
-      sb.classList.toggle('-translate-x-full');
-      ov.classList.toggle('hidden');
-    }
-
-    function openAuthModal() {
-      const m = document.getElementById('authModal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-
-    function closeAuthModal() {
-      const m = document.getElementById('authModal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    function saveProfile() {
-      const name = document.getElementById('loginUsername').value.trim();
-      if (!name) return;
-      document.getElementById('userNameDisplay').textContent = name;
-      document.getElementById('userRoleDisplay').textContent = 'Verified Buyer';
-      document.getElementById('userAvatar').textContent = name.substring(0, 2).toUpperCase();
-      document.getElementById('buyerContact').value = name;
-      closeAuthModal();
-      showToast(`Selamat datang, ${name}!`);
-    }
-
-    function showInstallToast() {
-      showToast('Tips: Klik ikon Install / Bookmark di address bar browser untuk akses cepat!');
-    }
-
-    // Bilingual dictionary
-    const dict = {
-      id: {
-        langLabel: 'Bahasa',
-        navHome: 'Beranda',
-        navCatalog: 'Katalog Produk',
-        navServices: 'Layanan Custom Studio',
-        heroSub: 'UNTUK KREATOR & KOMUNITAS ROBLOX',
-        heroTitle: 'BANGUN DUNIA VIRTUAL BERKELAS TINGGI.',
-        heroDesc: 'Dapatkan map club & hangout siap rilis, sistem Luau teroptimasi, lighting rig sinematik, hingga jasa pembuatan map custom eksklusif bersama tim Vortexion.',
-        ctaCatalog: 'Jelajahi Katalog',
-        ctaService: 'Order Custom Map'
-      },
-      en: {
-        langLabel: 'Language',
-        navHome: 'Home',
-        navCatalog: 'Product Catalog',
-        navServices: 'Custom Studio Services',
-        heroSub: 'FOR ROBLOX CREATORS & COMMUNITIES',
-        heroTitle: 'BUILD NEXT-LEVEL VIRTUAL WORLDS.',
-        heroDesc: 'Get release-ready club & hangout maps, optimized Luau systems, cinematic lighting rigs, and exclusive custom world commissions with Vortexion.',
-        ctaCatalog: 'Explore Catalog',
-        ctaService: 'Order Custom Map'
+    function activateVipCode() {
+      const code = document.getElementById('vipCodeInput').value.trim().toUpperCase();
+      if (code === 'VORTEXION-VIP') {
+        const st = getState();
+        st.vip = true;
+        saveState(st);
+        closeVipModal();
+        toast('VIP Selamanya aktif!');
+      } else {
+        toast('Kode tidak valid. Konfirmasi pembayaran di Discord Vortexion.');
       }
-    };
-
-    function setLang(lang) {
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (dict[lang][key]) el.textContent = dict[lang][key];
-      });
-      document.getElementById('btnLangID').className = lang === 'id'
-        ? 'px-2.5 py-1 rounded-md text-[11px] font-bold bg-violet-600 text-white transition'
-        : 'px-2.5 py-1 rounded-md text-[11px] font-bold text-gray-400 hover:text-white transition';
-      document.getElementById('btnLangEN').className = lang === 'en'
-        ? 'px-2.5 py-1 rounded-md text-[11px] font-bold bg-violet-600 text-white transition'
-        : 'px-2.5 py-1 rounded-md text-[11px] font-bold text-gray-400 hover:text-white transition';
     }
 
-    // Init
+    function toggleCart() { document.getElementById('cartDrawer').classList.toggle('hidden'); }
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('sidebarOverlay').classList.toggle('hidden');
+    }
+    function openVipModal() {
+      const m = document.getElementById('vipModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeVipModal() {
+      const m = document.getElementById('vipModal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
     renderProducts();
-    updateCartUI();
+    renderCart();
+    refreshQuotaUI();
   </script>
 </body>
 </html>
