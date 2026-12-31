@@ -1,293 +1,159 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VORTEXION — Create Web, Bot Discord & Map Roblox</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    :root {
-      --bg: #05060c;
-      --panel: #0c0f1d;
-      --cyan: #00f0ff;
-      --violet: #9d4edd;
-    }
-    body {
-      background: var(--bg);
-      color: #f8fafc;
-      background-image:
-        radial-gradient(circle at 15% 15%, rgba(0, 240, 255, 0.16), transparent 36%),
-        radial-gradient(circle at 85% 20%, rgba(157, 78, 221, 0.2), transparent 40%),
-        radial-gradient(circle at 50% 95%, rgba(255, 183, 3, 0.08), transparent 45%);
-    }
-    .neon-card {
-      background: rgba(12, 15, 29, 0.9);
-      border: 1px solid rgba(0, 240, 255, 0.24);
-      box-shadow: 0 0 24px rgba(0, 240, 255, 0.09), inset 0 0 18px rgba(157, 78, 221, 0.07);
-      transition: 0.2s ease;
-    }
-    .neon-card:hover {
-      border-color: rgba(0, 240, 255, 0.7);
-      box-shadow: 0 0 32px rgba(0, 240, 255, 0.25), 0 0 42px rgba(157, 78, 221, 0.2);
-      transform: translateY(-2px);
-    }
-    .neon-text {
-      text-shadow: 0 0 16px rgba(0, 240, 255, 0.55), 0 0 32px rgba(157, 78, 221, 0.35);
-    }
-    .neon-btn {
-      background: linear-gradient(135deg, #00f0ff, #9d4edd);
-      color: #05060c;
-      box-shadow: 0 0 22px rgba(0, 240, 255, 0.38);
-    }
-    .neon-btn:hover {
-      box-shadow: 0 0 32px rgba(0, 240, 255, 0.68);
-    }
-    .nav-active {
-      background: rgba(0, 240, 255, 0.14);
-      color: #67e8f9;
-      border-color: rgba(0, 240, 255, 0.45);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080511">
+<title>VORTEXION — Digital Studio</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080511;--line:rgba(168,85,247,.45);--purple:#a855f7;--pink:#e879f9;--blue:#60a5fa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#080511;color:#f8f5ff;font-family:Inter,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 78% 12%,rgba(112,35,190,.17),transparent 35%),radial-gradient(ellipse at 10% 70%,rgba(80,25,145,.12),transparent 38%),linear-gradient(135deg,#080511,#0b0717 60%,#080511)}
+.sidebar{position:fixed;inset:0 auto 0 0;width:253px;background:linear-gradient(180deg,rgba(12,8,24,.98),rgba(7,5,16,.99));border-right:1px solid rgba(168,85,247,.42);z-index:20;padding:24px 17px;display:flex;flex-direction:column;overflow-y:auto}
+.brand{height:116px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;position:relative;margin-bottom:13px}
+.brand:after{content:"";position:absolute;bottom:0;left:-17px;right:-17px;height:1px;background:linear-gradient(90deg,transparent,#a855f7,transparent)}
+.vlogo{font-family:Georgia,serif;font-style:italic;font-weight:400;font-size:64px;line-height:.95;color:#fff;text-shadow:0 0 5px #fff,0 0 15px #a855f7,0 0 32px #7e22ce}
+.brandname{font-size:19px;font-weight:800;letter-spacing:.08em}
+.contact{border:1px solid rgba(168,85,247,.34);border-radius:22px;padding:17px 14px;margin:17px 0 22px;background:linear-gradient(145deg,rgba(24,13,44,.82),rgba(9,7,19,.85));box-shadow:0 0 24px rgba(126,34,206,.08)}
+.contact-title{font-size:13px;font-weight:800;letter-spacing:.04em;margin-bottom:12px}
+.contact-id{border:1px solid rgba(168,85,247,.45);border-radius:30px;padding:10px 9px;font-size:10px;display:flex;gap:8px;align-items:center;justify-content:center;color:#eee5ff;margin:10px 0}
+.join{display:block;text-align:center;margin-top:15px;border-radius:30px;padding:12px 10px;background:linear-gradient(100deg,#7624ed,#b51cff);box-shadow:0 0 20px rgba(168,85,247,.55);font-size:13px;font-weight:800;color:white;text-decoration:none;transition:.2s}
+.join:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(192,132,252,.75)}
+.nav{display:flex;flex-direction:column;gap:5px}
+.nav a{height:49px;display:flex;align-items:center;gap:14px;padding:0 15px;color:#e8e0f7;text-decoration:none;font-size:14px;font-weight:600;border:1px solid transparent;border-radius:13px;transition:.2s}
+.nav a:hover,.nav a.active{background:linear-gradient(100deg,#6d18ce,#4b1195 72%,#27104b);border-color:#c084fc;box-shadow:0 0 18px rgba(147,51,234,.42);color:white}
+.nav-icon{width:20px;text-align:center;font-size:19px}
+.sidebar-bottom{margin-top:auto;min-height:155px;border:1px solid rgba(168,85,247,.22);border-radius:20px;background:linear-gradient(160deg,rgba(42,15,75,.35),rgba(9,7,18,.9));display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;overflow:hidden}
+.sidebar-bottom:before,.sidebar-bottom:after{content:"";position:absolute;width:140%;height:35px;border-top:2px solid #9333ea;border-radius:50%;transform:rotate(-13deg);filter:drop-shadow(0 0 7px #a855f7)}
+.sidebar-bottom:before{bottom:3px;left:-15%}.sidebar-bottom:after{bottom:19px;left:-20%;opacity:.45}
+.sidebar-bottom .vlogo{font-size:55px}.motto{font-size:9px;letter-spacing:.38em;color:#d9c5ff;margin-top:12px}
+main{margin-left:253px;padding:0 19px 40px;min-height:100vh}
+.topbar{height:57px;display:flex;align-items:center;justify-content:space-between;padding:0 27px;border-bottom:1px solid rgba(168,85,247,.28);position:relative}
+.topbar:after{content:"";position:absolute;left:14%;top:0;width:220px;height:50px;border-bottom:2px solid #7e22ce;transform:skewX(-45deg);opacity:.65;pointer-events:none}
+.topbrand{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:800;letter-spacing:.07em}
+.topbrand .vlogo{font-size:34px}
+.topright{display:flex;align-items:center;gap:15px}
+.theme-pill,.online{border:1px solid rgba(168,85,247,.32);border-radius:25px;padding:7px 12px;font-size:11px;background:rgba(18,12,33,.7)}
+.online{border-color:rgba(52,211,153,.4);color:#d1fae5}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 9px #34d399;margin-right:6px}
+.wrap{max-width:1500px;margin:auto;padding:7px 0}
+.hero{height:358px;border:1px solid rgba(168,85,247,.72);border-radius:28px;overflow:hidden;position:relative;margin:0 0 29px;background:#10091d;box-shadow:0 0 24px rgba(126,34,206,.1)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;opacity:.9}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,3,13,.98) 0%,rgba(7,4,17,.91) 31%,rgba(8,4,18,.45) 57%,rgba(7,4,16,.08) 100%),linear-gradient(0deg,rgba(7,4,17,.15),transparent 40%)}
+.hero-content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding:35px 48px;max-width:720px}
+.eyebrow{font-size:11px;letter-spacing:.48em;color:#c4a5fd;font-weight:700;margin-bottom:18px}
+.hero h1{font-size:clamp(27px,3vw,43px);line-height:1.13;font-weight:900;font-style:italic;letter-spacing:-.035em;margin:0;text-transform:uppercase}
+.hero h1 span{display:block;color:#c05cff;text-shadow:0 0 20px rgba(168,85,247,.7)}
+.hero p{font-size:14px;line-height:1.65;color:#e5dff0;max-width:480px;margin:15px 0 21px}
+.outline-btn{display:inline-flex;align-items:center;gap:17px;width:max-content;border:1.5px solid #c026ff;border-radius:30px;padding:12px 27px;color:white;text-decoration:none;font-size:13px;font-weight:800;box-shadow:0 0 15px rgba(168,85,247,.5),inset 0 0 12px rgba(168,85,247,.12);transition:.2s}
+.outline-btn:hover{background:#7e22ce;box-shadow:0 0 28px #a855f7;transform:translateY(-2px)}
+.dots{position:absolute;z-index:3;bottom:16px;left:50%;display:flex;gap:11px}.dots i{width:9px;height:9px;border-radius:50%;background:#74618e}.dots i:first-child{background:#d946ef;box-shadow:0 0 10px #d946ef}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:0 13px 19px}
+.section-title{display:flex;align-items:center;gap:15px}
+.spark{font-size:34px;color:#d8a4ff;text-shadow:0 0 15px #a855f7}
+.section-title h2{font-size:27px;font-weight:800;font-style:italic;margin:0}
+.section-title p{font-size:12px;color:#d4cce3;margin:4px 0 0}
+.viewall{border:1px solid #a855f7;border-radius:30px;padding:10px 17px;color:#e9d5ff;text-decoration:none;font-size:11px;font-weight:700;white-space:nowrap}
+.services-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px;padding:0 13px}
+.service{height:178px;border-radius:20px;position:relative;overflow:hidden;border:1.5px solid #a855f7;background:#100a1b;box-shadow:0 0 10px rgba(168,85,247,.12);transition:.25s}
+.service.blue{border-color:#60a5fa;box-shadow:0 0 11px rgba(96,165,250,.16)}.service.pink{border-color:#e879f9}
+.service:hover{transform:translateY(-4px);box-shadow:0 0 24px rgba(168,85,247,.4)}
+.service img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72;transition:.4s}
+.service:hover img{transform:scale(1.05)}
+.service:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,5,18,.97) 0%,rgba(8,5,18,.88) 42%,rgba(8,5,18,.08) 100%)}
+.service-info{position:relative;z-index:2;height:100%;width:60%;padding:14px 15px;display:flex;align-items:flex-start;flex-direction:column}
+.tag{font-size:9px;letter-spacing:.04em;font-weight:900;color:white;background:#1749a6;border-radius:12px;padding:3px 9px}.tag.purple{background:#6514a7}.tag.pink{background:#8f176f}
+.service h3{font-size:17px;font-weight:800;margin:9px 0 5px;line-height:1.2}
+.service p{font-size:12px;line-height:1.4;color:#e4ddec;margin:0;max-width:210px}
+.chat-btn{margin-top:auto;border:1px solid #a855f7;border-radius:22px;padding:7px 13px;font-size:10px;font-weight:800;text-decoration:none;color:white;background:rgba(12,7,25,.55)}
+.chat-btn:hover{background:#6b21a8}
+.signature{height:178px;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;color:#e5b8ff;font-family:cursive;font-style:italic;font-size:clamp(25px,3vw,42px);line-height:1.2;text-shadow:0 0 16px #a855f7;transform:rotate(-5deg)}
+.signature:before{content:"✦";position:absolute;left:7%;top:18%;font-size:24px}.signature:after{content:"✧";position:absolute;right:8%;bottom:15%;font-size:26px}
+.cinematic-page{display:none;padding:24px 10px}.cinematic-page.show{display:block}
+.map-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.map-card{border:1px solid rgba(168,85,247,.55);border-radius:17px;overflow:hidden;background:#100b1c}
+.map-card img{width:100%;height:190px;object-fit:cover;display:block}
+.map-card div{padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.map-card h3{font-size:13px;font-weight:800}.map-card a{border:1px solid #a855f7;border-radius:12px;padding:7px 12px;color:#e9d5ff;text-decoration:none;font-size:11px}
+@media(max-width:1100px){.services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.signature{display:none}.map-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.sidebar{position:relative;width:100%;height:auto;padding:12px 14px}.brand{height:65px;flex-direction:row;gap:10px;margin:0}.brand .vlogo{font-size:43px}.brandname{font-size:16px}.contact{display:none}.nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;margin-top:10px}.nav a{height:auto;min-height:53px;justify-content:center;flex-direction:column;gap:3px;padding:5px 2px;font-size:9px}.nav-icon{font-size:16px}.sidebar-bottom{display:none}main{margin:0;padding:0 11px 25px}.topbar{height:49px;padding:0 5px}.topbar:after{display:none}.hero{height:390px;border-radius:19px}.hero-content{padding:25px 22px;justify-content:flex-end;padding-bottom:55px}.hero h1{font-size:29px}.hero p{font-size:12px}.eyebrow{font-size:9px;letter-spacing:.3em}.section-head{margin:0 2px 14px}.section-title h2{font-size:22px}.section-title p{font-size:10px}.viewall{padding:8px 10px;font-size:9px}.services-grid{grid-template-columns:1fr;padding:0 2px;gap:12px}.service{height:175px}.service-info{width:67%}.map-grid{grid-template-columns:1fr}.map-card img{height:210px}.theme-pill{display:none}}
+</style>
 </head>
-<body class="min-h-screen flex flex-col lg:flex-row">
-  <aside class="w-full lg:w-72 lg:min-h-screen lg:sticky lg:top-0 p-5 border-b lg:border-b-0 lg:border-r border-cyan-400/20 bg-[#080a14]/95 backdrop-blur-md flex flex-col justify-between gap-6">
-    <div class="space-y-6">
-      <div>
-        <div class="text-xl font-black tracking-wider text-cyan-300 neon-text">VORTEXION</div>
-        <div class="text-xs text-purple-300/80">vortexion.biz.id</div>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="#" onclick="openPage('home');return false"><span class="vlogo">V</span><span class="brandname">VORTEXION</span></a>
+  <div class="contact">
+    <div class="contact-title">✦ &nbsp;CONTACT ME</div>
+    <div style="font-size:12px;color:#cfc5df">Chat langsung:</div>
+    <div class="contact-id"><b style="font-size:17px;color:#a78bfa">◉</b> 81185633447444810 <span>▢</span></div>
+    <div style="font-size:11px;color:#cfc5df">Server: Vortexion Official ↗</div>
+    <a class="join" href="https://discord.gg/vR94pUcbvH" target="_blank" rel="noopener">◉ &nbsp; Join Discord &nbsp; →</a>
+  </div>
+  <nav class="nav">
+    <a id="homeLink" class="active" href="#" onclick="openPage('home');return false"><span class="nav-icon">⌂</span>Home</a>
+    <a id="mapsLink" href="#" onclick="openPage('maps');return false"><span class="nav-icon">▦</span>Cinematic Maps</a>
+    <a href="#services" onclick="openPage('home')"><span class="nav-icon">⚙</span>Services</a>
+    <a href="#about" onclick="openPage('home')"><span class="nav-icon">ⓘ</span>About</a>
+    <a href="https://discord.com/users/81185633447444810" target="_blank" rel="noopener"><span class="nav-icon">➤</span>Contact</a>
+  </nav>
+  <div class="sidebar-bottom"><span class="vlogo">V</span><span class="motto">EXPLORE · FEEL · ENJOY</span></div>
+</aside>
+<main>
+  <div class="topbar">
+    <div class="topbrand"><span class="vlogo">V</span> VORTEXION</div>
+    <div class="topright"><span class="theme-pill">☼ &nbsp;☾</span><span class="online"><i class="dot"></i>Online</span></div>
+  </div>
+  <div class="wrap">
+    <section id="homePage">
+      <div class="hero">
+        <img class="hero-img" src="https://raw.githubusercontent.com/ikhsanaditya773-spec/tes/main/Cinematic_Modern.png" alt="Vortexion futuristic cinematic city">
+        <div class="hero-content">
+          <div class="eyebrow">— WELCOME TO VORTEXION —</div>
+          <h1>CREATE, EXPLORE, AND <span>ENJOY THE CINEMATIC MAPS</span></h1>
+          <p>Discover stunning maps with premium quality,<br> and experience the best cinematic atmosphere!</p>
+          <a class="outline-btn" href="#" onclick="openPage('maps');return false">Explore Maps <b>→</b></a>
+        </div>
+        <div class="dots"><i></i><i></i><i></i></div>
       </div>
-
-      <div class="neon-card rounded-2xl p-4 space-y-3">
-        <div class="text-xs font-bold uppercase tracking-widest text-cyan-300">Contact Me</div>
-        <div class="text-xs text-slate-300 space-y-1.5">
-          <div>
-            Chat langsung:
-            <a href="https://discord.com/users/811856334474444810" target="_blank" rel="noopener noreferrer"
-               class="font-mono text-amber-300 underline hover:text-amber-200 break-all">
-              811856334474444810
-            </a>
-          </div>
-          <div class="text-slate-400">Server: Vortexion Official</div>
+      <section id="services">
+        <div class="section-head">
+          <div class="section-title"><span class="spark">✦</span><div><h2>Our Services</h2><p>Choose the service you need and enjoy the best experience!</p></div></div>
+          <a class="viewall" href="https://discord.com/users/81185633447444810" target="_blank" rel="noopener">View All Services &nbsp; →</a>
         </div>
-        <div class="flex flex-col gap-2 pt-1">
-          <a href="https://discord.com/users/811856334474444810" target="_blank" rel="noopener noreferrer"
-             class="w-full text-center py-2.5 px-3 rounded-xl neon-btn font-extrabold text-xs">
-            DM Discord Langsung
-          </a>
-          <a href="https://discord.gg/vR94pUcbvH" target="_blank" rel="noopener noreferrer"
-             class="w-full text-center py-2 px-3 rounded-xl border border-cyan-400/35 text-cyan-200 hover:bg-cyan-400/10 text-xs font-semibold">
-            Server Discord Vortexion ↗
-          </a>
-        </div>
-      </div>
-
-      <nav class="space-y-1.5 text-sm">
-        <button id="nav-home" type="button" onclick="showMenu('home')"
-                class="w-full text-left px-3 py-2 rounded-xl border nav-active font-semibold">
-          Home (Create Services)
-        </button>
-        <button id="nav-cinematic" type="button" onclick="showMenu('cinematic')"
-                class="w-full text-left px-3 py-2 rounded-xl border border-transparent text-slate-200 hover:bg-white/5 hover:border-cyan-400/30 font-semibold">
-          Cinematic (9 Map)
-        </button>
-        <a href="https://audio.vortexion.biz.id" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-slate-200 hover:bg-white/5 border border-transparent hover:border-purple-400/30">
-          Audio Bypass (audio.vortexion.biz.id) ↗
-        </a>
-        <a href="https://obf.vortexion.biz.id" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-xl text-slate-200 hover:bg-white/5 border border-transparent hover:border-amber-400/30">
-          Lua Obfuscator (obf.vortexion.biz.id) ↗
-        </a>
-      </nav>
-    </div>
-
-    <div class="text-[11px] text-slate-500">
-      Order & revisi via Discord.
-    </div>
-  </aside>
-
-  <main class="flex-1 p-5 sm:p-8 lg:p-10 max-w-6xl mx-auto space-y-10">
-    <!-- MENU HOME -->
-    <div id="menu-home" class="space-y-10">
-      <header class="neon-card rounded-3xl p-6 sm:p-9 space-y-4">
-        <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-purple-500/20 text-purple-200 border border-purple-400/40">
-          VORTEXION STUDIO
-        </span>
-        <h1 class="text-3xl sm:text-5xl font-black tracking-tight neon-text">
-          Create Web, Bot Discord & Map Roblox.
-        </h1>
-        <p class="text-sm sm:text-base text-slate-300 max-w-2xl">
-          Pengerjaan rapi sesuai request. Audio Bypass ada di <span class="text-cyan-300 font-semibold">audio.vortexion.biz.id</span> dan Obfuscator di <span class="text-amber-300 font-semibold">obf.vortexion.biz.id</span>.
-        </p>
-        <div class="flex flex-wrap gap-3 pt-2">
-          <button type="button" onclick="showMenu('cinematic')" class="px-5 py-3 rounded-xl neon-btn font-extrabold text-sm">
-            Buka Menu Cinematic
-          </button>
-          <a href="https://audio.vortexion.biz.id" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl border border-cyan-400/50 bg-cyan-400/10 text-cyan-200 font-bold text-sm hover:bg-cyan-400/20">
-            Buka Audio Bypass
-          </a>
-          <a href="https://obf.vortexion.biz.id" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl border border-amber-400/50 bg-amber-400/10 text-amber-200 font-bold text-sm hover:bg-amber-400/20">
-            Buka Obfuscator
-          </a>
-        </div>
-      </header>
-
-      <section id="layanan" class="space-y-4">
-        <h2 class="text-xl font-bold text-cyan-300">Services</h2>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div class="neon-card rounded-2xl p-5 space-y-2">
-            <div class="text-xs font-bold text-cyan-300">WEB DEV</div>
-            <h3 class="text-lg font-bold">Create Website</h3>
-            <p class="text-xs text-slate-400">Landing page, toko digital, portofolio, dan integrasi form/order.</p>
-            <a href="https://discord.com/users/811856334474444810" target="_blank" rel="noopener noreferrer" class="mt-3 block text-center w-full py-2 rounded-xl border border-cyan-400/40 text-cyan-200 hover:bg-cyan-400/15 text-xs font-bold">Chat Discord</a>
-          </div>
-
-          <div class="neon-card rounded-2xl p-5 space-y-2">
-            <div class="text-xs font-bold text-purple-300">BOT DEV</div>
-            <h3 class="text-lg font-bold">Create Bot Discord</h3>
-            <p class="text-xs text-slate-400">Ticket system, moderasi, webhook, notifikasi, dan command custom.</p>
-            <a href="https://discord.com/users/811856334474444810" target="_blank" rel="noopener noreferrer" class="mt-3 block text-center w-full py-2 rounded-xl border border-cyan-400/40 text-cyan-200 hover:bg-cyan-400/15 text-xs font-bold">Chat Discord</a>
-          </div>
-
-          <div class="neon-card rounded-2xl p-5 space-y-2">
-            <div class="text-xs font-bold text-amber-300">ROBLOX MAP</div>
-            <h3 class="text-lg font-bold">Create Map Club</h3>
-            <p class="text-xs text-slate-400">Lighting, stage, DJ booth, area VIP, dan ambience siap rilis.</p>
-            <a href="https://discord.com/users/811856334474444810" target="_blank" rel="noopener noreferrer" class="mt-3 block text-center w-full py-2 rounded-xl border border-cyan-400/40 text-cyan-200 hover:bg-cyan-400/15 text-xs font-bold">Chat Discord</a>
-          </div>
-
-          <div class="neon-card rounded-2xl p-5 space-y-2">
-            <div class="text-xs font-bold text-amber-300">ROBLOX MAP</div>
-            <h3 class="text-lg font-bold">Create Map Hangout</h3>
-            <p class="text-xs text-slate-400">Spot nongkrong, layout nyaman, detail prop, dan optimasi FPS.</p>
-            <a href="https://discord.com/users/811856334474444810" target="_blank" rel="noopener noreferrer" class="mt-3 block text-center w-full py-2 rounded-xl border border-cyan-400/40 text-cyan-200 hover:bg-cyan-400/15 text-xs font-bold">Chat Discord</a>
-          </div>
-
-          <div class="neon-card rounded-2xl p-5 space-y-2">
-            <div class="text-xs font-bold text-amber-300">ROBLOX MAP</div>
-            <h3 class="text-lg font-bold">Create Map Mount</h3>
-            <p class="text-xs text-slate-400">Checkpoint bertingkat, jalur trekking, summit, dan spawn system.</p>
-            <a href="https://discord.com/users/811856334474444810" target="_blank" rel="noopener noreferrer" class="mt-3 block text-center w-full py-2 rounded-xl border border-cyan-400/40 text-cyan-200 hover:bg-cyan-400/15 text-xs font-bold">Chat Discord</a>
-          </div>
+        <div class="services-grid">
+          <article class="service blue"><img src="https://raw.githubusercontent.com/ikhsanaditya773-spec/tes/main/Cinematic_Modern.png" alt=""><div class="service-info"><span class="tag">WEB DEV</span><h3>Create Website</h3><p>Landing page, toko digital, portofolio, dan integrasi form/order.</p><a class="chat-btn" href="https://discord.com/users/81185633447444810" target="_blank" rel="noopener">◉ &nbsp;Chat Discord &nbsp;→</a></div></article>
+          <article class="service"><img src="https://raw.githubusercontent.com/ikhsanaditya773-spec/tes/main/Cinematic_Club.png" alt=""><div class="service-info"><span class="tag purple">BOT DEV</span><h3>Create Bot Discord</h3><p>Ticket system, moderasi, webhook, notifikasi, dan command custom.</p><a class="chat-btn" href="https://discord.com/users/81185633447444810" target="_blank" rel="noopener">◉ &nbsp;Chat Discord &nbsp;→</a></div></article>
+          <article class="service pink"><img src="https://raw.githubusercontent.com/ikhsanaditya773-spec/tes/main/Cinematic_Club.png" alt=""><div class="service-info"><span class="tag pink">ROBLOX MAP</span><h3>Create Map Club</h3><p>Lighting, stage, DJ booth, area VIP, dan ambience siap rilis.</p><a class="chat-btn" href="https://discord.com/users/81185633447444810" target="_blank" rel="noopener">◉ &nbsp;Chat Discord &nbsp;→</a></div></article>
+          <article class="service pink"><img src="https://raw.githubusercontent.com/ikhsanaditya773-spec/tes/main/Cinematic_Garden.png" alt=""><div class="service-info"><span class="tag pink">ROBLOX MAP</span><h3>Create Map Hangout</h3><p>Spot nongkrong, layout nyaman, detail prop, dan optimasi FPS.</p><a class="chat-btn" href="https://discord.com/users/81185633447444810" target="_blank" rel="noopener">◉ &nbsp;Chat Discord &nbsp;→</a></div></article>
+          <article class="service"><img src="https://raw.githubusercontent.com/ikhsanaditya773-spec/tes/main/Cinematic_Nature.png" alt=""><div class="service-info"><span class="tag pink">ROBLOX MAP</span><h3>Create Map Mount</h3><p>Checkpoint bertingkat, jalur trekking, summit, dan spawn system.</p><a class="chat-btn" href="https://discord.com/users/81185633447444810" target="_blank" rel="noopener">◉ &nbsp;Chat Discord &nbsp;→</a></div></article>
+          <div class="signature">Be Different<br>Be Vortexion</div>
         </div>
       </section>
-    </div>
-
-    <!-- MENU CINEMATIC (TERSEMBUNYI SAMPAI DIKLIK) -->
-    <section id="menu-cinematic" class="hidden space-y-6">
-      <div class="flex items-center justify-between gap-3">
-        <button type="button" onclick="showMenu('home')" class="px-4 py-2 rounded-xl border border-cyan-400/40 text-cyan-200 hover:bg-cyan-400/10 text-xs font-bold">
-          ← Kembali ke Home
-        </button>
-      </div>
-
-      <div class="neon-card rounded-3xl overflow-hidden grid md:grid-cols-3">
-        <img data-asset="Rainy Vortexion Cyberpunk Street Animation.gif" alt="Vortexion Cyberpunk Preview" class="w-full h-48 md:h-full object-cover border-b md:border-b-0 md:border-r border-cyan-400/20" />
-        <div class="md:col-span-2 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-cyan-400/15 text-cyan-300 border border-cyan-400/40">
-              READY CINEMATIK MAP • SUDAH SIAP & TINGGAL PAKAI
-            </span>
-            <h2 class="text-2xl sm:text-3xl font-black mt-2 neon-text">Create Map Cinematic</h2>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1">
-              No Bug • No Frame • No Lag • Optimized • Kualitas HD
-            </p>
-          </div>
-          <div class="text-left sm:text-right shrink-0">
-            <div class="text-[11px] font-bold uppercase tracking-widest text-purple-300">Hanya</div>
-            <div class="text-3xl font-black text-amber-300">Rp50.000</div>
-            <div class="text-[11px] text-slate-400">per tema / map</div>
-          </div>
-        </div>
-      </div>
-
-      <div id="cinematic-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-
-      <div class="neon-card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-amber-400/40">
-        <div>
-          <h3 class="text-lg font-black text-amber-300">Bisa Request Cinematik!</h3>
-          <p class="text-xs text-slate-300">Request theme sesuai keinginanmu — pengerjaan rapi & optimized.</p>
-        </div>
-        <a href="https://discord.com/users/811856334474444810" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl neon-btn font-extrabold text-xs text-center">
-          Request via Discord ↗
-        </a>
-      </div>
     </section>
-  </main>
-
-  <script>
-    const DC_DM = 'https://discord.com/users/811856334474444810';
-    const RAW_BASE = 'https://raw.githubusercontent.com/ikhsanaditya773-spec/tes/main/';
-    const CINEMATIC_ITEMS = [
-      { title: 'CINEMATIC CITY', file: 'Cinematic_City.png' },
-      { title: 'CINEMATIC CLUB', file: 'Cinematic_Club.png' },
-      { title: 'CINEMATIC FANTASY', file: 'Cinematic_Fantasy.png' },
-      { title: 'CINEMATIC GARDEN', file: 'Cinematic_Garden.png' },
-      { title: 'CINEMATIC HORROR', file: 'Cinematic_Horror.png' },
-      { title: 'CINEMATIC MODERN', file: 'Cinematic_Modern.png' },
-      { title: 'CINEMATIC NATURE', file: 'Cinematic_Nature.png' },
-      { title: 'CINEMATIC ROYAL PALACE', file: 'Cinematic_Royal_Palace.png' },
-      { title: 'CINEMATIC SAKURA', file: 'Cinematic_Sakura.png' },
-    ];
-
-    function attachFallback(img, file) {
-      const encoded = encodeURIComponent(file);
-      const candidates = [
-        `./${encoded}`,
-        `./images/${encoded}`,
-        `${RAW_BASE}${encoded}`,
-        `${RAW_BASE}images/${encoded}`,
-      ];
-      let idx = 0;
-      img.src = candidates[0];
-      img.onerror = () => {
-        idx += 1;
-        if (idx < candidates.length) {
-          img.src = candidates[idx];
-        } else {
-          img.style.display = 'none';
-        }
-      };
-    }
-
-    function showMenu(menu) {
-      const homeEl = document.getElementById('menu-home');
-      const cineEl = document.getElementById('menu-cinematic');
-      const navHome = document.getElementById('nav-home');
-      const navCine = document.getElementById('nav-cinematic');
-
-      const isCine = menu === 'cinematic';
-      homeEl.classList.toggle('hidden', isCine);
-      cineEl.classList.toggle('hidden', !isCine);
-
-      navHome.classList.toggle('nav-active', !isCine);
-      navHome.classList.toggle('border-transparent', isCine);
-      navCine.classList.toggle('nav-active', isCine);
-      navCine.classList.toggle('border-transparent', !isCine);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    const grid = document.getElementById('cinematic-grid');
-    CINEMATIC_ITEMS.forEach((item) => {
-      const card = document.createElement('div');
-      card.className = 'neon-card rounded-2xl overflow-hidden flex flex-col';
-      card.innerHTML = `
-        <div class="w-full h-40 bg-[#080a14] border-b border-cyan-400/20 flex items-center justify-center overflow-hidden">
-          <img alt="${item.title}" class="w-full h-full object-cover" />
-        </div>
-        <div class="p-4 flex items-center justify-between gap-2">
-          <div>
-            <h3 class="text-sm font-bold text-white">${item.title}</h3>
-            <p class="text-xs font-bold text-amber-300">Rp50.000</p>
-          </div>
-          <a href="${DC_DM}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg border border-cyan-400/40 text-cyan-200 hover:bg-cyan-400/15 text-[11px] font-bold">Order</a>
-        </div>
-      `;
-      attachFallback(card.querySelector('img'), item.file);
-      grid.appendChild(card);
-    });
-
-    document.querySelectorAll('img[data-asset]').forEach((img) => {
-      attachFallback(img, img.getAttribute('data-asset'));
-    });
-  </script>
+    <section id="mapsPage" class="cinematic-page">
+      <div class="section-head" style="margin:0 0 20px"><div><div class="eyebrow">VORTEXION COLLECTION</div><h2 style="font-size:32px;font-weight:900">Cinematic Maps</h2><p style="font-size:12px;color:#bdb2ce">Choose your atmosphere and bring your map to life.</p></div></div>
+      <div class="map-grid" id="mapGrid"></div>
+    </section>
+  </div>
+</main>
+<script>
+const base='https://raw.githubusercontent.com/ikhsanaditya773-spec/tes/main/';
+const discord='https://discord.com/users/81185633447444810';
+function openPage(page){
+ const home=page==='home';
+ document.getElementById('homePage').style.display=home?'block':'none';
+ document.getElementById('mapsPage').classList.toggle('show',!home);
+ document.getElementById('homeLink').classList.toggle('active',home);
+ document.getElementById('mapsLink').classList.toggle('active',!home);
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+const maps=[['CINEMATIC CITY','Cinematic_City.png'],['CINEMATIC CLUB','Cinematic_Club.png'],['CINEMATIC FANTASY','Cinematic_Fantasy.png'],['CINEMATIC GARDEN','Cinematic_Garden.png'],['CINEMATIC HORROR','Cinematic_Horror.png'],['CINEMATIC MODERN','Cinematic_Modern.png'],['CINEMATIC NATURE','Cinematic_Nature.png'],['CINEMATIC ROYAL PALACE','Cinematic_Royal_Palace.png'],['CINEMATIC SAKURA','Cinematic_Sakura.png']];
+const grid=document.getElementById('mapGrid');
+maps.forEach(([name,file])=>{const card=document.createElement('article');card.className='map-card';const img=document.createElement('img');img.src=base+encodeURIComponent(file);img.alt=name;const row=document.createElement('div');const title=document.createElement('h3');title.textContent=name;const link=document.createElement('a');link.href=discord;link.target='_blank';link.rel='noopener';link.textContent='Order ↗';row.append(title,link);card.append(img,row);grid.append(card)});
+</script>
 </body>
 </html>
